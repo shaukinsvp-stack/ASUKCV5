@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALLIANCE STREET – Accounting &amp; Bookkeeping for Early Years Settings</title>
-  <meta name="description" content="Specialist accounting and bookkeeping services designed for childcare providers and nurseries. Keep your records accurate, your accounts compliant, and your finances clear with Alliance Street." />
-  <meta name="keywords" content="nursery bookkeeping, childcare accounting, early years accounts, nursery year-end accounts, bank reconciliation, financial statements childcare, bookkeeping for nurseries" />
+  <title>ALLIANCE STREET – Professional Accounting &amp; Bookkeeping Services</title>
+  <meta name="description" content="Professional accounting and bookkeeping services for businesses across the UK. Keep your records accurate, your accounts compliant, and your finances clear with Alliance Street." />
+  <meta name="keywords" content="bookkeeping services, accounting firm, small business accounting, year-end accounts, bank reconciliation, financial statements, VAT bookkeeping, cash flow tracking" />
   <link rel="canonical" href="https://accountsnavigator.com/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Alliance Street" />
-  <meta property="og:title" content="ALLIANCE STREET – Accounting &amp; Bookkeeping for Early Years" />
-  <meta property="og:description" content="Specialist accounting and bookkeeping for childcare providers and nurseries. Accurate records, year-end accounts, and clear financial statements." />
+  <meta property="og:title" content="ALLIANCE STREET – Professional Accounting &amp; Bookkeeping" />
+  <meta property="og:description" content="Professional accounting and bookkeeping for businesses across the UK. Accurate records, year-end accounts, and clear financial statements." />
   <meta property="og:url" content="https://accountsnavigator.com/" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ALLIANCE STREET – Accounting &amp; Bookkeeping for Early Years" />
-  <meta name="twitter:description" content="Specialist accounting and bookkeeping for childcare providers. Accurate records and clear financial statements." />
+  <meta name="twitter:title" content="ALLIANCE STREET – Professional Accounting &amp; Bookkeeping" />
+  <meta name="twitter:description" content="Professional accounting and bookkeeping for businesses across the UK. Accurate records and clear financial statements." />
 
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,6 +30,14 @@
 
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- AOS (Animate On Scroll) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
   <script>
     tailwind.config = {
       darkMode: "class",
@@ -130,6 +138,18 @@
     .material-symbols-outlined {
       font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
     }
+
+    /* ── Mobile responsive overrides ── */
+    @media (max-width: 767px) {
+      .text-display-lg { font-size: 32px !important; line-height: 1.2 !important; }
+      .text-headline-lg { font-size: 24px !important; line-height: 1.3 !important; }
+      .text-headline-md { font-size: 20px !important; line-height: 1.3 !important; }
+      .text-headline-sm { font-size: 18px !important; line-height: 1.3 !important; }
+      .px-margin-desktop { padding-left: 16px !important; padding-right: 16px !important; }
+      .max-w-container-max { padding-left: 0 !important; padding-right: 0 !important; }
+      section { padding-top: 56px !important; padding-bottom: 56px !important; }
+    }
+
     .bg-pattern-dots {
       background-image: radial-gradient(circle, #e3e2e1 1px, transparent 1px);
       background-size: 20px 20px;
@@ -166,6 +186,297 @@
         scroll-behavior: auto !important;
       }
     }
+
+
+    /* ── BorderBeam: rotating gradient border on cards ── */
+    .border-beam-card {
+      position: relative;
+      isolation: isolate;
+    }
+    .border-beam-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--border-beam-angle, 0deg),
+        transparent 0%,
+        #B590FF 20%,
+        transparent 40%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: border-beam-rotate 3s linear infinite;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .border-beam-card:hover::after {
+      opacity: 1;
+    }
+    @property --border-beam-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+    @keyframes border-beam-rotate {
+      to { --border-beam-angle: 360deg; }
+    }
+
+    /* ── ShimmerButton: sweep shimmer on CTA buttons ── */
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.15),
+        transparent
+      );
+      animation: shimmer-sweep 2.4s ease infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmer-sweep {
+      0%   { left: -60%; }
+      60%  { left: 110%; }
+      100% { left: 110%; }
+    }
+
+    /* ── BlurText: blur-in reveal per character ── */
+    .blur-text-char {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, filter 0.5s ease, transform 0.5s ease;
+    }
+    .blur-text-char.visible {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0);
+    }
+
+    /* ── CountUp: animated number ── */
+    .count-up {
+      font-variant-numeric: tabular-nums;
+      transition: all 0.1s;
+    }
+
+    /* ── Marquee: infinite horizontal scroll ── */
+    .marquee-wrapper {
+      overflow: hidden;
+      position: relative;
+    }
+    .marquee-wrapper::before,
+    .marquee-wrapper::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 120px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .marquee-wrapper::before {
+      left: 0;
+      background: linear-gradient(to right, #faf9f8, transparent);
+    }
+    .marquee-wrapper::after {
+      right: 0;
+      background: linear-gradient(to left, #faf9f8, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-slide 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marquee-slide {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 32px;
+      margin: 0 8px;
+      background: white;
+      border: 1px solid #e3e2e1;
+      border-radius: 100px;
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4d6079;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .marquee-item:hover {
+      box-shadow: 0 4px 12px rgba(1,32,63,0.1);
+      border-color: #B590FF;
+    }
+    .marquee-item svg {
+      color: #B590FF;
+      flex-shrink: 0;
+    }
+    /* ── Custom Animations ───────────────────────── */
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-18px) rotate(1deg); }
+      66% { transform: translateY(-8px) rotate(-0.5deg); }
+    }
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes pulseRing {
+      0%   { transform: scale(0.9); opacity: 1; }
+      70%  { transform: scale(1.3); opacity: 0; }
+      100% { transform: scale(0.9); opacity: 0; }
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(20px) scale(0.8); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Hero animation classes */
+    .hero-text-animate {
+      opacity: 0;
+      animation: heroFadeUp 0.9s ease forwards;
+    }
+    .hero-text-animate:nth-child(1) { animation-delay: 0.1s; }
+    .hero-text-animate:nth-child(2) { animation-delay: 0.25s; }
+    .hero-text-animate:nth-child(3) { animation-delay: 0.4s; }
+    .hero-image-animate {
+      opacity: 0;
+      animation: heroFadeUp 1s ease 0.5s forwards;
+    }
+
+    /* Float animation for decorative elements */
+    .animate-float {
+      animation: heroFloat 6s ease-in-out infinite;
+    }
+    .animate-float-slow {
+      animation: heroFloat 9s ease-in-out infinite;
+    }
+
+    /* Shimmer text effect */
+    .shimmer-text {
+      background: linear-gradient(120deg, #01203F 0%, #B590FF 40%, #01203F 60%, #B590FF 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+
+    /* Gradient CTA background */
+    .gradient-cta {
+      background: linear-gradient(135deg, #B590FF 0%, #d4baff 50%, #B590FF 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 4s ease infinite;
+    }
+
+    /* Pulse ring for chat FAB */
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 3px solid #B590FF;
+      animation: pulseRing 2s ease-out infinite;
+    }
+
+    /* Nav scroll effect applied via JS */
+    .nav-scrolled {
+      box-shadow: 0 4px 24px rgba(1,32,63,0.12);
+    }
+
+    /* Stat counter animation */
+    .stat-animate {
+      opacity: 0;
+      animation: countUp 0.6s ease forwards;
+    }
+
+    /* ── Custom cursor ── */
+    @media (pointer: fine) {
+      /* default cursor kept — custom overlay only */
+      #cursor-dot {
+        position: fixed;
+        width: 7px; height: 7px;
+        background: #B590FF;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 99999;
+        left: 0; top: 0;
+        transform: translate(-50%, -50%);
+        transition: width 0.2s, height 0.2s, background 0.2s, opacity 0.3s;
+        mix-blend-mode: multiply;
+      }
+      #cursor-ring {
+        position: fixed;
+        width: 38px; height: 38px;
+        border: 1.5px solid rgba(181,144,255,0.55);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 99998;
+        left: 0; top: 0;
+        transform: translate(-50%, -50%);
+        transition: width 0.35s cubic-bezier(0.23,1,0.32,1),
+                    height 0.35s cubic-bezier(0.23,1,0.32,1),
+                    border-color 0.3s, opacity 0.3s;
+      }
+      /* Cursor expand on interactive elements */
+      a:hover ~ #cursor-ring,
+      button:hover ~ #cursor-ring {
+        width: 54px; height: 54px;
+      }
+      body.cursor-on-cta #cursor-dot {
+        width: 48px; height: 48px;
+        background: rgba(181,144,255,0.18);
+        mix-blend-mode: normal;
+      }
+      body.cursor-on-cta #cursor-ring {
+        opacity: 0;
+      }
+    }
+
+    /* ── 3D tilt card ── */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .tilt-card .p-8 {
+      transform: translateZ(12px);
+    }
+
+    /* ── Magnetic button wrapper ── */
+    .magnetic-wrap {
+      display: inline-block;
+      position: relative;
+    }
   </style>
 
   <!-- Structured data: AccountingService -->
@@ -174,7 +485,7 @@
     "@context": "https://schema.org",
     "@type": "AccountingService",
     "name": "Alliance Street",
-    "description": "Specialist accounting and bookkeeping for early years childcare settings across the UK",
+    "description": "Professional accounting and bookkeeping services for businesses across the UK",
     "telephone": "+440000000000",
     "email": "info@alliancestreet.com",
     "url": "https://alliancestreet.com",
@@ -182,7 +493,7 @@
     "areaServed": { "@type": "Country", "name": "United Kingdom" },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Accounting & Bookkeeping for Childcare",
+      "name": "Professional Accounting & Bookkeeping Services",
       "itemListElement": [
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bookkeeping" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Year-End Accounts" } },
@@ -201,7 +512,7 @@
   </script>
 </head>
 
-<body class="bg-surface text-on-surface font-body-md antialiased">
+<body class="bg-surface text-on-surface font-body-md antialiased overflow-x-hidden">
 
   <!-- Skip to main content (keyboard / screen-reader) -->
   <a class="skip-link bg-deep-navy text-white px-4 py-2 rounded font-label-md" href="#main-content">
@@ -233,18 +544,18 @@
       </a>
 
       <nav class="hidden lg:flex items-center space-x-8" aria-label="Primary navigation">
-        <a class="font-label-md text-label-md text-primary font-bold border-b-2 border-primary pb-1 hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="#" aria-current="page">Who We Support</a>
-        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="#">Services</a>
-        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="#">Switch Accountant</a>
-        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="#">Resources</a>
-        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="#">About Us</a>
-        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="#">Contact</a>
+        <a class="font-label-md text-label-md text-primary font-bold border-b-2 border-primary pb-1 hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="who-we-support.html" aria-current="page">Who We Support</a>
+        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="services.html">Services</a>
+        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="switch-accountant.html">Switch Accountant</a>
+        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="resources.html">Resources</a>
+        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="about.html">About Us</a>
+        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="contact.html">Contact</a>
       </nav>
 
       <div class="flex items-center space-x-4">
-        <a href="#" class="bg-deep-navy text-white px-6 py-2.5 rounded font-label-md text-label-md hover:bg-opacity-90 active:scale-95 transition-all cursor-pointer">
+        <span class="magnetic-wrap"><a href="contact.html" class="bg-deep-navy text-white px-6 py-2.5 rounded font-label-md text-label-md hover:bg-opacity-90 active:scale-95 transition-all cursor-pointer magnetic-btn">
           Book a Discovery Call
-        </a>
+        </a></span>
         <button
           id="menu-button"
           type="button"
@@ -284,27 +595,27 @@
         </button>
       </div>
       <nav class="flex-1 overflow-y-auto px-4 py-6 space-y-1" aria-label="Mobile navigation">
-        <a href="#" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-primary font-bold bg-surface-container-low rounded transition-colors cursor-pointer">
+        <a href="who-we-support.html" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-primary font-bold bg-surface-container-low rounded transition-colors cursor-pointer">
           Who We Support
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
         </a>
-        <a href="#" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
+        <a href="services.html" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
           Services
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
         </a>
-        <a href="#" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
+        <a href="switch-accountant.html" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
           Switch Accountant
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
         </a>
-        <a href="#" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
+        <a href="resources.html" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
           Resources
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
         </a>
-        <a href="#" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
+        <a href="about.html" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
           About Us
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
         </a>
-        <a href="#" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
+        <a href="contact.html" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
           Contact
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
         </a>
@@ -314,7 +625,7 @@
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
           <a href="tel:+440000000000" class="hover:text-accent-lavender transition-colors cursor-pointer">0000000000</a>
         </div>
-        <a href="#" class="block w-full bg-deep-navy text-white px-6 py-3 rounded font-label-md text-label-md text-center hover:bg-opacity-90 transition-all cursor-pointer">
+        <a href="contact.html" class="block w-full bg-deep-navy text-white px-6 py-3 rounded font-label-md text-label-md text-center hover:bg-opacity-90 transition-all cursor-pointer">
           Book a Discovery Call
         </a>
       </div>
@@ -326,30 +637,29 @@
 
     <!-- Hero -->
     <section class="relative overflow-hidden pt-16 pb-24 md:pt-24 md:pb-32 bg-surface" aria-labelledby="hero-heading">
-      <div class="max-w-container-max mx-auto px-margin-desktop grid md:grid-cols-2 gap-12 items-center relative z-10">
-        <div class="space-y-8 max-w-xl">
-          <h1 id="hero-heading" class="font-display-lg text-display-lg md:text-[56px] leading-[1.1] text-primary">
-            Specialist Accounting &amp; Bookkeeping for Early Years Settings
+      <div class="max-w-container-max mx-auto px-margin-desktop grid md:grid-cols-2 gap-12 items-center relative z-10 px-4 md:px-margin-desktop">
+        <div class="space-y-8 max-w-xl max-w-full md:max-w-xl">
+          <h1 id="hero-heading" class="font-display-lg text-display-lg md:text-[56px] leading-[1.1] text-primary hero-text-animate" data-blur-text="Professional Accounting &amp; Bookkeeping Services">
           </h1>
-          <p class="font-body-lg text-body-lg text-secondary">
-            Accurate books, clear accounts, and organised financial records — built specifically for childcare providers and nurseries across the UK.
+          <p class="font-body-lg text-body-lg text-secondary hero-text-animate">
+            Accurate books, clear accounts, and organised financial records — keeping your business finances in order so you can focus on what you do best.
           </p>
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a href="#" class="bg-deep-navy text-white px-8 py-4 rounded font-label-md text-label-md hover:bg-opacity-90 transition-all flex items-center justify-center cursor-pointer">
+          <div class="flex flex-col sm:flex-row gap-4 hero-text-animate">
+            <a href="contact.html" class="bg-deep-navy text-white px-8 py-4 rounded font-label-md text-label-md hover:bg-opacity-90 transition-all flex items-center justify-center cursor-pointer shimmer-btn magnetic-btn">
               Get started
             </a>
-            <a href="#" class="border border-muted-steel text-primary px-8 py-4 rounded font-label-md text-label-md hover:bg-surface-container-low transition-all flex items-center justify-center group cursor-pointer">
+            <a href="services.html" class="border border-muted-steel text-primary px-8 py-4 rounded font-label-md text-label-md hover:bg-surface-container-low transition-all flex items-center justify-center group cursor-pointer">
               Learn more
               <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true">arrow_forward</span>
             </a>
           </div>
         </div>
 
-        <div class="relative" aria-hidden="true">
+        <div class="relative hero-image-animate hidden md:block" aria-hidden="true">
           <div class="relative grid grid-cols-2 gap-4">
-            <div class="aspect-[0.8] rounded-t-full bg-accent-lavender overflow-hidden opacity-20 absolute -top-12 -right-8 w-64 h-64 blur-3xl -z-10"></div>
-            <div class="col-span-1 space-y-4 pt-12">
-              <div class="w-full h-64 bg-deep-navy rounded-full"></div>
+            <div class="aspect-[0.8] rounded-t-full bg-accent-lavender overflow-hidden opacity-20 absolute -top-12 -right-8 w-64 h-64 blur-3xl -z-10 animate-float"></div>
+            <div class="col-span-1 space-y-4 pt-12" id="hero-col-left">
+              <div class="w-full h-64 bg-deep-navy rounded-full" id="hero-circle"></div>
               <div class="aspect-[0.8] rounded-b-full overflow-hidden border border-surface-variant">
                 <img
                   class="w-full h-full object-cover"
@@ -360,12 +670,12 @@
                 />
               </div>
             </div>
-            <div class="col-span-1 space-y-4">
+            <div class="col-span-1 space-y-4" id="hero-col-right">
               <div class="aspect-[0.8] rounded-t-full overflow-hidden shadow-lg border border-surface-variant">
                 <img
                   class="w-full h-full object-cover"
                   src="an-images/hero2.jpg"
-                  alt="Educator working with children in a well-equipped modern nursery"
+                  alt="Accountant reviewing financial documents and records at a desk"
                   fetchpriority="high"
                   width="400" height="500"
                 />
@@ -378,16 +688,16 @@
       <div class="absolute top-0 right-0 w-1/3 h-full bg-surface-container-low -skew-x-12 translate-x-1/2 -z-0" aria-hidden="true"></div>
     </section>
 
-    <!-- Why Nurseries -->
+    <!-- Why Section -->
     <section class="py-24 bg-surface-container-low" aria-labelledby="why-heading">
-      <div class="max-w-container-max mx-auto px-margin-desktop flex flex-col lg:flex-row items-center gap-16">
-        <div class="lg:w-1/2 relative">
+      <div class="max-w-container-max mx-auto px-margin-desktop flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
+        <div class="w-full lg:w-1/2 relative" id="why-img-col">
           <div class="absolute -top-10 -left-10 w-full h-full bg-deep-navy rounded-t-full -z-0 transform translate-x-4 translate-y-4" aria-hidden="true"></div>
           <div class="relative z-10 rounded-t-full overflow-hidden border-8 border-white shadow-xl">
             <img
               class="w-full aspect-[0.8] object-cover"
               src="an-images/why.jpg"
-              alt="Nursery owner in consultation with a specialist accountant"
+              alt="Business owner in consultation with a specialist accountant"
               loading="lazy"
               width="600" height="750"
             />
@@ -395,16 +705,42 @@
           <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-accent-lavender opacity-40 rounded-full blur-xl" aria-hidden="true"></div>
         </div>
 
-        <div class="lg:w-1/2 space-y-8">
+        <div class="w-full lg:w-1/2 space-y-8" id="why-text-col">
           <h2 id="why-heading" class="font-headline-lg text-headline-lg text-primary">
-            Why Nurseries &amp; Day Care Providers Need Proper Accounting &amp; Bookkeeping
+            Why Every Business Needs Proper Accounting &amp; Bookkeeping
           </h2>
           <p class="font-body-lg text-body-lg text-secondary leading-relaxed">
-            Childcare businesses have unique financial records to maintain — from funding receipts and fee income to supplier invoices and staff costs. Without accurate, up-to-date bookkeeping, it's easy to lose sight of where your money is going. Our dedicated accounting and bookkeeping service keeps your records clean, your year-end accounts ready, and your finances under control — so you can focus on running your nursery.
+            Every business needs accurate financial records — from income and expenses to invoices and bank statements. Without up-to-date bookkeeping, it's easy to lose track of where your money is going. Our dedicated accounting and bookkeeping service keeps your records clean, your year-end accounts ready, and your finances under control — so you can focus on running your business.
           </p>
-          <a href="#" class="inline-block border-2 border-deep-navy text-deep-navy px-8 py-4 rounded font-label-md text-label-md hover:bg-deep-navy hover:text-white transition-all cursor-pointer">
+          <a href="contact.html" class="inline-block border-2 border-deep-navy text-deep-navy px-8 py-4 rounded font-label-md text-label-md hover:bg-deep-navy hover:text-white transition-all cursor-pointer">
             Speak with an Expert
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee: Social proof / trust strip -->
+    <section class="py-8 bg-white border-y border-surface-variant overflow-hidden" aria-label="Client trust indicators">
+      <div class="marquee-wrapper">
+        <div class="marquee-track" id="marquee-track">
+          <!-- Items (duplicated for seamless loop) -->
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>5.0 Rated on Google</span>
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>20+ Years Experience</span>
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>500+ Clients Supported</span>
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>HMRC Compliant</span>
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>0 Missed Deadlines</span>
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>Fixed Monthly Fees</span>
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>MTD Ready</span>
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>Same-Day Responses</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>5.0 Rated on Google</span>
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>20+ Years Experience</span>
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>500+ Clients Supported</span>
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>HMRC Compliant</span>
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>0 Missed Deadlines</span>
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>Fixed Monthly Fees</span>
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>MTD Ready</span>
+          <span class="marquee-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>Same-Day Responses</span>
         </div>
       </div>
     </section>
@@ -412,7 +748,7 @@
     <!-- Services Grid -->
     <section class="py-24 bg-surface" aria-labelledby="services-heading">
       <div class="max-w-container-max mx-auto px-margin-desktop">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4" id="services-label-row">
           <div class="space-y-4">
             <p class="text-accent-lavender font-label-md tracking-widest uppercase" aria-hidden="true">What We Do</p>
             <h2 id="services-heading" class="font-display-lg text-headline-lg md:text-[40px] text-primary">Accounting &amp; Bookkeeping Services</h2>
@@ -420,12 +756,9 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-          <a class="group bg-white border border-surface-cream rounded overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer" href="#">
+          <a class="group bg-white border border-surface-cream rounded overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer border-beam-card tilt-card" href="services.html" style="position:relative">
             <img src="an-images/svc1.jpg" alt="Bookkeeping records and ledgers" class="w-full h-48 object-cover">
             <div class="p-8">
-              <div class="w-12 h-12 bg-accent-lavender bg-opacity-10 rounded-lg flex items-center justify-center mb-6 text-accent-lavender group-hover:bg-opacity-20 transition-all" aria-hidden="true">
-                <span class="material-symbols-outlined">menu_book</span>
-              </div>
               <h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex justify-between items-center">
                 Bookkeeping
                 <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">north_east</span>
@@ -436,28 +769,22 @@
             </div>
           </a>
 
-          <a class="group bg-white border border-surface-cream rounded overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer" href="#">
+          <a class="group bg-white border border-surface-cream rounded overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer tilt-card" href="services.html">
             <img src="an-images/svc2.jpg" alt="Year-end accounts and filing" class="w-full h-48 object-cover">
             <div class="p-8">
-              <div class="w-12 h-12 bg-accent-lavender bg-opacity-10 rounded-lg flex items-center justify-center mb-6 text-accent-lavender group-hover:bg-opacity-20 transition-all" aria-hidden="true">
-                <span class="material-symbols-outlined">analytics</span>
-              </div>
               <h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex justify-between items-center">
                 Year-End Accounts
                 <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">north_east</span>
               </h3>
               <p class="text-secondary font-body-md">
-                Final accounts prepared, reviewed and ready to file — delivered on time and fully compliant for your nursery.
+                Final accounts prepared, reviewed and ready to file — delivered on time and fully compliant for your business.
               </p>
             </div>
           </a>
 
-          <a class="group bg-white border border-surface-cream rounded overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer" href="#">
+          <a class="group bg-white border border-surface-cream rounded overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer tilt-card" href="services.html">
             <img src="an-images/svc3.jpg" alt="Bank reconciliation and statements" class="w-full h-48 object-cover">
             <div class="p-8">
-              <div class="w-12 h-12 bg-accent-lavender bg-opacity-10 rounded-lg flex items-center justify-center mb-6 text-accent-lavender group-hover:bg-opacity-20 transition-all" aria-hidden="true">
-                <span class="material-symbols-outlined">account_balance</span>
-              </div>
               <h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex justify-between items-center">
                 Bank Reconciliation
                 <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">north_east</span>
@@ -468,28 +795,22 @@
             </div>
           </a>
 
-          <a class="group bg-white border border-surface-cream rounded overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer" href="#">
+          <a class="group bg-white border border-surface-cream rounded overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer tilt-card" href="services.html">
             <img src="an-images/svc4.jpg" alt="Financial statements and reports" class="w-full h-48 object-cover">
             <div class="p-8">
-              <div class="w-12 h-12 bg-accent-lavender bg-opacity-10 rounded-lg flex items-center justify-center mb-6 text-accent-lavender group-hover:bg-opacity-20 transition-all" aria-hidden="true">
-                <span class="material-symbols-outlined">description</span>
-              </div>
               <h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex justify-between items-center">
                 Financial Statements
                 <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">north_east</span>
               </h3>
               <p class="text-secondary font-body-md">
-                Profit &amp; loss accounts and balance sheets prepared accurately — giving you a true picture of your nursery's finances.
+                Profit &amp; loss accounts and balance sheets prepared accurately — giving you a true picture of your business finances.
               </p>
             </div>
           </a>
 
-          <a class="group bg-white border border-surface-cream rounded overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer" href="#">
+          <a class="group bg-white border border-surface-cream rounded overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer tilt-card" href="services.html">
             <img src="an-images/svc5.jpg" alt="VAT record keeping and returns" class="w-full h-48 object-cover">
             <div class="p-8">
-              <div class="w-12 h-12 bg-accent-lavender bg-opacity-10 rounded-lg flex items-center justify-center mb-6 text-accent-lavender group-hover:bg-opacity-20 transition-all" aria-hidden="true">
-                <span class="material-symbols-outlined">receipt_long</span>
-              </div>
               <h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex justify-between items-center">
                 VAT Record Keeping
                 <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">north_east</span>
@@ -500,12 +821,9 @@
             </div>
           </a>
 
-          <a class="group bg-white border border-surface-cream rounded overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer" href="#">
+          <a class="group bg-white border border-surface-cream rounded overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer tilt-card" href="services.html">
             <img src="an-images/svc6.jpg" alt="Cash flow tracking and planning" class="w-full h-48 object-cover">
             <div class="p-8">
-              <div class="w-12 h-12 bg-accent-lavender bg-opacity-10 rounded-lg flex items-center justify-center mb-6 text-accent-lavender group-hover:bg-opacity-20 transition-all" aria-hidden="true">
-                <span class="material-symbols-outlined">trending_up</span>
-              </div>
               <h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex justify-between items-center">
                 Cash Flow Tracking
                 <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">north_east</span>
@@ -522,14 +840,14 @@
     <!-- Testimonial -->
     <section class="bg-deep-navy text-white py-24 overflow-hidden relative" aria-labelledby="testimonial-label">
       <div class="absolute -top-24 -right-24 w-96 h-96 border-[40px] border-white/5 rounded-full" aria-hidden="true"></div>
-      <div class="max-w-container-max mx-auto px-margin-desktop grid lg:grid-cols-2 gap-16 items-center relative z-10">
+      <div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center relative z-10">
         <div class="space-y-10">
           <p id="testimonial-label" class="flex items-center space-x-2 text-accent-lavender font-label-md uppercase tracking-wider">
             <span class="w-12 h-[1px] bg-accent-lavender" aria-hidden="true"></span>
             Customer testimonials
           </p>
-          <figure>
-            <blockquote class="text-[32px] md:text-[40px] font-headline-lg leading-tight italic">
+          <figure id="testimonial-quote">
+            <blockquote class="text-[20px] md:text-[32px] lg:text-[40px] font-headline-lg leading-tight italic">
               "I have to say these guys provide first class service. They are incredibly responsive and helpful and go above and beyond every single time. I have used other accounting services in the past and honestly they pale in comparison."
             </blockquote>
             <figcaption class="flex items-center space-x-4 mt-8">
@@ -542,14 +860,14 @@
           </figure>
         </div>
 
-        <div class="bg-white/5 backdrop-blur-md p-12 rounded-xl border border-white/10 text-center lg:text-left">
+        <div class="bg-white/5 backdrop-blur-md p-6 md:p-12 rounded-xl border border-white/10 text-center lg:text-left" id="testimonial-stats">
           <div class="flex flex-col items-center lg:items-start">
             <div class="flex items-center space-x-2 mb-2">
-              <span class="text-[80px] font-extrabold leading-none" aria-label="Rated 5.0 out of 5">5.0</span>
+              <span class="text-[80px] font-extrabold leading-none count-up" data-target="5.0" data-decimals="1" aria-label="Rated 5.0 out of 5">0</span>
               <span class="material-symbols-outlined text-[48px] text-accent-lavender" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
             </div>
-            <p class="text-on-primary-container font-label-md uppercase tracking-widest mb-8">From 30 Client reviews</p>
-            <a class="inline-block border border-white/20 px-10 py-4 rounded font-label-md text-label-md hover:bg-white hover:text-deep-navy transition-all cursor-pointer" href="#">
+            <p class="text-on-primary-container font-label-md uppercase tracking-widest mb-8">From <span class="count-up font-bold" data-target="30" data-decimals="0">0</span> Client reviews</p>
+            <a class="inline-block border border-white/20 px-10 py-4 rounded font-label-md text-label-md hover:bg-white hover:text-deep-navy transition-all cursor-pointer" href="about.html">
               See all reviews
             </a>
           </div>
@@ -560,7 +878,7 @@
     <!-- Resources -->
     <section class="py-24 bg-surface" aria-labelledby="resources-heading">
       <div class="max-w-container-max mx-auto px-margin-desktop">
-        <div class="flex justify-between items-end mb-12">
+        <div class="flex flex-wrap justify-between items-end mb-12 gap-4">
           <h2 id="resources-heading" class="font-headline-lg text-headline-lg text-primary">Insightful Resources</h2>
           <div class="flex space-x-2" role="group" aria-label="Browse resources">
             <button
@@ -587,60 +905,60 @@
           id="resources-grid"
           class="flex md:grid md:grid-cols-3 gap-gutter overflow-x-auto md:overflow-visible scrollbar-hide snap-x snap-mandatory md:snap-none pb-4 md:pb-0"
         >
-          <article class="group min-w-[300px] md:min-w-0 snap-start flex-shrink-0 md:flex-shrink">
+          <article class="group min-w-[300px] md:min-w-0 snap-start flex-shrink-0 md:flex-shrink scroll-article">
             <div class="aspect-[1.5] overflow-hidden rounded-xl mb-6">
               <img
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 src="an-images/res1.jpg"
-                alt="Financial professional working on specialist childcare accounting software"
+                alt="Financial professional reviewing VAT and compliance documents"
                 loading="lazy"
                 width="600" height="400"
               />
             </div>
             <span class="inline-block bg-surface-cream text-deep-navy px-3 py-1 rounded text-label-md font-label-md mb-4">Compliance</span>
             <h3 class="font-headline-sm text-headline-sm text-primary mb-4 group-hover:text-accent-lavender transition-colors">
-              <a href="#" class="cursor-pointer">Should Day Nurseries Register for VAT?</a>
+              <a href="resources.html" class="cursor-pointer">Should Your Business Register for VAT?</a>
             </h3>
             <p class="text-secondary line-clamp-2">
-              A practical guide to VAT for day nurseries, explaining when registration applies, how exemptions work and the benefits of being registered.
+              A practical guide to VAT registration for businesses, explaining when it applies, how exemptions work and the benefits of being VAT registered.
             </p>
           </article>
 
-          <article class="group min-w-[300px] md:min-w-0 snap-start flex-shrink-0 md:flex-shrink">
+          <article class="group min-w-[300px] md:min-w-0 snap-start flex-shrink-0 md:flex-shrink scroll-article">
             <div class="aspect-[1.5] overflow-hidden rounded-xl mb-6">
               <img
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 src="an-images/res2.jpg"
-                alt="Accountant presenting financial data to a childcare business owner"
+                alt="Accountant presenting financial data and analytics on screen"
                 loading="lazy"
                 width="600" height="400"
               />
             </div>
-            <span class="inline-block bg-surface-cream text-deep-navy px-3 py-1 rounded text-label-md font-label-md mb-4">Childminders</span>
+            <span class="inline-block bg-surface-cream text-deep-navy px-3 py-1 rounded text-label-md font-label-md mb-4">Tax Digital</span>
             <h3 class="font-headline-sm text-headline-sm text-primary mb-4 group-hover:text-accent-lavender transition-colors">
-              <a href="#" class="cursor-pointer">Making Tax Digital for Childminders (MTD ITSA)</a>
+              <a href="resources.html" class="cursor-pointer">Making Tax Digital for Small Businesses (MTD ITSA)</a>
             </h3>
             <p class="text-secondary line-clamp-2">
-              A clear guide to Making Tax Digital for Income Tax, explaining thresholds, deadlines and what childminders need to do to prepare.
+              A clear guide to Making Tax Digital for Income Tax, explaining thresholds, deadlines and what small businesses need to do to prepare.
             </p>
           </article>
 
-          <article class="group min-w-[300px] md:min-w-0 snap-start flex-shrink-0 md:flex-shrink">
+          <article class="group min-w-[300px] md:min-w-0 snap-start flex-shrink-0 md:flex-shrink scroll-article">
             <div class="aspect-[1.5] overflow-hidden rounded-xl mb-6">
               <img
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 src="an-images/res3.jpg"
-                alt="Financial charts on a tablet used for tracking nursery business performance"
+                alt="Financial charts used for tracking business profitability and performance"
                 loading="lazy"
                 width="600" height="400"
               />
             </div>
             <span class="inline-block bg-surface-cream text-deep-navy px-3 py-1 rounded text-label-md font-label-md mb-4">Bookkeeping</span>
             <h3 class="font-headline-sm text-headline-sm text-primary mb-4 group-hover:text-accent-lavender transition-colors">
-              <a href="#" class="cursor-pointer">Improving Profitability in Your Nursery</a>
+              <a href="resources.html" class="cursor-pointer">Improving Profitability in Your Business</a>
             </h3>
             <p class="text-secondary line-clamp-2">
-              A detailed guide to improving nursery profitability, covering costs, pricing, occupancy and financial management strategies.
+              A detailed guide to improving business profitability, covering costs, pricing, margins and financial management strategies.
             </p>
           </article>
         </div>
@@ -648,13 +966,13 @@
     </section>
 
     <!-- CTA -->
-    <section class="py-24 bg-accent-lavender text-deep-navy" aria-labelledby="cta-heading">
+    <section class="py-24 gradient-cta text-deep-navy" aria-labelledby="cta-heading">
       <div class="max-w-container-max mx-auto px-margin-desktop text-center space-y-8">
-        <h2 id="cta-heading" class="font-display-lg text-display-lg leading-tight">Ready to get your books in order?</h2>
+        <h2 id="cta-heading" class="font-display-lg text-display-lg leading-tight shimmer-text text-2xl md:text-display-lg">Ready to get your books in order?</h2>
         <p class="font-body-lg text-body-lg max-w-2xl mx-auto opacity-80">
-          Book a discovery call to discuss your nursery's accounting and bookkeeping needs — and find out how we can keep your records accurate, organised, and stress-free.
+          Book a discovery call to discuss your accounting and bookkeeping needs — and find out how we can keep your records accurate, organised, and stress-free.
         </p>
-        <a href="#" class="inline-block bg-deep-navy text-white px-12 py-5 rounded-lg font-headline-sm text-headline-sm hover:scale-105 transition-all shadow-xl cursor-pointer">
+        <a href="contact.html" class="inline-block bg-deep-navy text-white px-12 py-5 rounded-lg font-headline-sm text-headline-sm hover:scale-105 transition-all shadow-xl cursor-pointer shimmer-btn magnetic-btn cta-link">
           Book a Discovery Call
         </a>
       </div>
@@ -672,7 +990,7 @@
           ALLIANCE STREET
         </a>
         <p class="text-muted-steel font-body-md pr-4">
-          Specialist accounting and bookkeeping services tailored specifically for nurseries and early years childcare providers.
+          Professional accounting and bookkeeping services tailored for businesses across the UK.
         </p>
         <div class="flex space-x-3" aria-label="Social media">
           <!-- LinkedIn -->
@@ -706,11 +1024,11 @@
       <div>
         <h3 class="font-headline-sm text-headline-sm text-deep-navy mb-8">Quick Links</h3>
         <ul class="space-y-4">
-          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">About Us</a></li>
-          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">FAQs</a></li>
-          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Switch Accountant</a></li>
-          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Who We Support</a></li>
-          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Contact</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="about.html">About Us</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="about.html#faq">FAQs</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="switch-accountant.html">Switch Accountant</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="who-we-support.html">Who We Support</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="contact.html">Contact</a></li>
         </ul>
       </div>
 
@@ -718,11 +1036,11 @@
       <div>
         <h3 class="font-headline-sm text-headline-sm text-deep-navy mb-8">Services</h3>
         <ul class="space-y-4">
-          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Bookkeeping</a></li>
-          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Year-End Accounts</a></li>
-          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Bank Reconciliation</a></li>
-          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Financial Statements</a></li>
-          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Cash Flow Tracking</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="services.html">Bookkeeping</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="services.html">Year-End Accounts</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="services.html">Bank Reconciliation</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="services.html">Financial Statements</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="services.html">Cash Flow Tracking</a></li>
         </ul>
       </div>
 
@@ -730,7 +1048,7 @@
       <div>
         <h3 class="font-headline-sm text-headline-sm text-deep-navy mb-8">Stay Informed</h3>
         <p class="text-muted-steel font-body-md mb-6">
-          Stay updated with the latest childcare financial insights.
+          Stay updated with the latest accounting and financial insights.
         </p>
         <form id="newsletter-form" novalidate aria-label="Newsletter signup">
           <div class="relative">
@@ -771,14 +1089,6 @@
     </div>
   </footer>
 
-  <!-- Chat FAB -->
-  <a
-    class="fixed bottom-8 right-8 w-16 h-16 bg-accent-lavender text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40 cursor-pointer"
-    href="#"
-    aria-label="Open live chat"
-  >
-    <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">forum</span>
-  </a>
 
   <!-- ── JavaScript ──────────────────────────────────────────── -->
   <script>
@@ -851,7 +1161,494 @@
     emailInput.addEventListener('input', () => {
       error.style.display = 'none';
     });
+
+    // ── AOS Init ──────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof AOS !== 'undefined') {
+        AOS.init({
+          duration: 750,
+          once: true,
+          offset: 80,
+          easing: 'ease-out-cubic',
+        });
+      }
+    });
+
+    // ── BlurText: split hero heading into animated characters ────
+    (function() {
+      const el = document.querySelector('[data-blur-text]');
+      if (!el) return;
+      const text = el.getAttribute('data-blur-text');
+      // Split into words, each word into chars
+      const html = text.split(' ').map((word, wi) => {
+        const chars = word.split('').map((ch, ci) => {
+          const delay = (wi * 6 + ci) * 40;
+          return `<span class="blur-text-char" style="transition-delay:${delay}ms">${ch === '&' ? '&amp;' : ch}</span>`;
+        }).join('');
+        return `<span style="display:inline-block;white-space:nowrap">${chars}</span>`;
+      }).join('<span style="display:inline-block;width:0.28em"></span>');
+      el.innerHTML = html;
+
+      // Trigger after a short delay (after page load animations)
+      setTimeout(() => {
+        el.querySelectorAll('.blur-text-char').forEach(c => c.classList.add('visible'));
+      }, 200);
+    })();
+
+    // ── CountUp: animate numbers when scrolled into view ────
+    (function() {
+      const counters = document.querySelectorAll('.count-up[data-target]');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting || entry.target.dataset.counted) return;
+          entry.target.dataset.counted = '1';
+          const target = parseFloat(entry.target.dataset.target);
+          const decimals = parseInt(entry.target.dataset.decimals || '0');
+          const duration = 1800;
+          const start = performance.now();
+          function tick(now) {
+            const elapsed = Math.min((now - start) / duration, 1);
+            const ease = 1 - Math.pow(1 - elapsed, 3); // ease-out-cubic
+            const val = target * ease;
+            entry.target.textContent = val.toFixed(decimals);
+            if (elapsed < 1) requestAnimationFrame(tick);
+            else entry.target.textContent = target.toFixed(decimals);
+          }
+          requestAnimationFrame(tick);
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(c => observer.observe(c));
+    })();
+
+    // ── BorderBeam: add border-beam-card class to service cards ────
+    document.querySelectorAll('[href="services.html"][data-aos]').forEach(card => {
+      card.classList.add('border-beam-card');
+    });
+
+
+    // ════════════════════════════════════════════════════════
+    // ── REACTIVE MOTION SYSTEM ──────────────────────────────
+    // ════════════════════════════════════════════════════════
+    window.addEventListener('load', function() {
+    if (typeof gsap === 'undefined') return;
+
+    // ── Custom Cursor ─────────────────────────────────────
+    (function() {
+      const dot  = document.getElementById('cursor-dot');
+      const ring = document.getElementById('cursor-ring');
+      if (!dot || !ring) return;
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+
+      let mouseX = 0, mouseY = 0;
+      let ringX  = 0, ringY  = 0;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        gsap.set(dot, { x: mouseX, y: mouseY });
+      });
+
+      // Smooth ring follow using RAF lerp
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      (function animateRing() {
+        ringX = lerp(ringX, mouseX, 0.12);
+        ringY = lerp(ringY, mouseY, 0.12);
+        gsap.set(ring, { x: ringX, y: ringY });
+        requestAnimationFrame(animateRing);
+      })();
+
+      // Expand cursor on interactive elements
+      const interactiveEls = 'a, button, .tilt-card, .marquee-item, details summary';
+      document.querySelectorAll(interactiveEls).forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          gsap.to(ring, { width: 56, height: 56, borderColor: 'rgba(181,144,255,0.8)', duration: 0.3 });
+          gsap.to(dot,  { scale: 0.4, duration: 0.2 });
+        });
+        el.addEventListener('mouseleave', () => {
+          gsap.to(ring, { width: 38, height: 38, borderColor: 'rgba(181,144,255,0.55)', duration: 0.4 });
+          gsap.to(dot,  { scale: 1, duration: 0.3 });
+        });
+      });
+
+      // Big expand on CTA buttons
+      document.querySelectorAll('.cta-link, .shimmer-btn').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          gsap.to(ring, { width: 72, height: 72, backgroundColor: 'rgba(181,144,255,0.12)', borderColor: '#B590FF', duration: 0.3 });
+          gsap.to(dot,  { scale: 0, duration: 0.2 });
+        });
+        el.addEventListener('mouseleave', () => {
+          gsap.to(ring, { width: 38, height: 38, backgroundColor: 'transparent', borderColor: 'rgba(181,144,255,0.55)', duration: 0.4 });
+          gsap.to(dot,  { scale: 1, duration: 0.3 });
+        });
+      });
+
+      // Hide cursor when leaving window
+      document.addEventListener('mouseleave', () => {
+        gsap.to([dot, ring], { opacity: 0, duration: 0.3 });
+      });
+      document.addEventListener('mouseenter', () => {
+        gsap.to([dot, ring], { opacity: 1, duration: 0.3 });
+      });
+    })();
+
+    // ── Magnetic Buttons ──────────────────────────────────
+    (function() {
+      document.querySelectorAll('.magnetic-btn').forEach(btn => {
+        btn.addEventListener('mousemove', function(e) {
+          const rect = this.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top  + rect.height / 2;
+          const dx = e.clientX - cx;
+          const dy = e.clientY - cy;
+          gsap.to(this, {
+            x: dx * 0.38,
+            y: dy * 0.38,
+            duration: 0.35,
+            ease: 'power2.out',
+          });
+        });
+        btn.addEventListener('mouseleave', function() {
+          gsap.to(this, {
+            x: 0, y: 0,
+            duration: 0.7,
+            ease: 'elastic.out(1, 0.5)',
+          });
+        });
+      });
+    })();
+
+    // ── 3D Card Tilt ─────────────────────────────────────
+    (function() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.style.transformStyle = 'preserve-3d';
+        card.addEventListener('mousemove', function(e) {
+          const rect = this.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width  - 0.5;  // -0.5 → 0.5
+          const y = (e.clientY - rect.top)  / rect.height - 0.5;
+          gsap.to(this, {
+            rotateY: x * 14,
+            rotateX: -y * 14,
+            transformPerspective: 900,
+            transformOrigin: 'center center',
+            duration: 0.3,
+            ease: 'power2.out',
+          });
+          // Subtle glow
+          gsap.to(this, {
+            boxShadow: `${x * -12}px ${y * -12}px 32px rgba(181,144,255,0.18)`,
+            duration: 0.3,
+          });
+        });
+        card.addEventListener('mouseleave', function() {
+          gsap.to(this, {
+            rotateY: 0, rotateX: 0,
+            boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
+            duration: 0.7,
+            ease: 'back.out(1.4)',
+          });
+        });
+      });
+    })();
+
+    // ── Hero Mouse Parallax ──────────────────────────────
+    (function() {
+      const heroSection = document.querySelector('section[aria-labelledby="hero-heading"]');
+      if (!heroSection) return;
+
+      const colLeft  = document.getElementById('hero-col-left');
+      const colRight = document.getElementById('hero-col-right');
+      const circle   = document.getElementById('hero-circle');
+      const blob     = heroSection.querySelector('.animate-float');
+
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width  - 0.5) * 2;  // -1 → 1
+        const y = ((e.clientY - rect.top)  / rect.height - 0.5) * 2;
+
+        if (colLeft)  gsap.to(colLeft,  { x: x * -14, y: y * -8,  duration: 1.0, ease: 'power2.out' });
+        if (colRight) gsap.to(colRight, { x: x *  18, y: y *  12, duration: 1.3, ease: 'power2.out' });
+        if (circle)   gsap.to(circle,   { x: x *  -8, y: y *  -5, duration: 1.6, ease: 'power2.out' });
+        if (blob)     gsap.to(blob,     { x: x *  28, y: y *  20, duration: 2.0, ease: 'power2.out' });
+      });
+
+      heroSection.addEventListener('mouseleave', () => {
+        [colLeft, colRight, circle, blob].forEach(el => {
+          if (el) gsap.to(el, { x: 0, y: 0, duration: 1.5, ease: 'power2.out' });
+        });
+      });
+    })();
+
+
+    }); // end REACTIVE MOTION SYSTEM load listener
+
+    // ── SCROLL ANIMATIONS ─────────────────────────────────
+    window.addEventListener('load', function() {
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Helper: split heading into word-masked spans for clip reveal
+      function clipReveal(el, stagger, startPos) {
+        if (!el) return;
+        const words = el.textContent.trim().split(/\s+/);
+        el.innerHTML = words.map(w =>
+          `<span style="display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:0.08em">` +
+          `<span class="clip-word" style="display:inline-block">${w}</span></span>`
+        ).join(' ');
+        ScrollTrigger.create({
+          trigger: el,
+          start: startPos || 'top 82%',
+          once: true,
+          onEnter: () => gsap.from(el.querySelectorAll('.clip-word'), {
+            y: '115%',
+            duration: 0.78,
+            stagger: stagger || 0.06,
+            ease: 'power4.out',
+          }),
+        });
+      }
+
+      // ── 1. Service cards: 3D rotateX flip-in, alternating sides ──────
+      const cards = gsap.utils.toArray('.tilt-card');
+      gsap.set(cards, { opacity: 0, y: 70, rotateX: 22, transformPerspective: 1000, transformOrigin: 'top center' });
+      ScrollTrigger.batch(cards, {
+        onEnter: (batch) => gsap.to(batch, {
+          opacity: 1,
+          y: 0,
+          rotateX: 0,
+          stagger: { each: 0.13, from: 'start' },
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'rotateX,transformPerspective,transformOrigin',
+        }),
+        start: 'top 88%',
+        once: true,
+      });
+
+      // ── 2. Section headings: clip-path word reveals ───────────────────
+      clipReveal(document.getElementById('services-heading'), 0.05, 'top 83%');
+      clipReveal(document.getElementById('resources-heading'), 0.07, 'top 83%');
+
+      // Services label row (eyebrow + heading)
+      gsap.from('#services-label-row > *', {
+        scrollTrigger: { trigger: '#services-label-row', start: 'top 85%', once: true },
+        opacity: 0,
+        x: -40,
+        stagger: 0.12,
+        duration: 0.7,
+        ease: 'power3.out',
+      });
+
+      // ── 3. Why section ───────────────────────────────────────────────
+      // Heading: word clip reveal
+      clipReveal(document.getElementById('why-heading'), 0.055, 'top 80%');
+
+      // Image: slide from left + slight rotateY
+      const whyImgCol = document.getElementById('why-img-col');
+      if (whyImgCol) {
+        gsap.set(whyImgCol, { opacity: 0, x: -90, rotateY: 12, transformPerspective: 1400 });
+        ScrollTrigger.create({
+          trigger: whyImgCol,
+          start: 'top 82%',
+          once: true,
+          onEnter: () => gsap.to(whyImgCol, {
+            opacity: 1, x: 0, rotateY: 0,
+            duration: 1.1, ease: 'power3.out',
+            clearProps: 'rotateY,transformPerspective',
+          }),
+        });
+      }
+
+      // Text col: children stagger from right
+      const whyTextCol = document.getElementById('why-text-col');
+      if (whyTextCol) {
+        const children = Array.from(whyTextCol.children).filter(c => !c.querySelector('.clip-word'));
+        gsap.set(children, { opacity: 0, x: 60 });
+        ScrollTrigger.create({
+          trigger: whyTextCol,
+          start: 'top 80%',
+          once: true,
+          onEnter: () => gsap.to(children, {
+            opacity: 1, x: 0,
+            stagger: 0.14,
+            duration: 0.8,
+            ease: 'power3.out',
+            delay: 0.2,
+          }),
+        });
+      }
+
+      // ── 4. Testimonial section ───────────────────────────────────────
+      // Label slides from left
+      gsap.set('#testimonial-label', { opacity: 0, x: -50 });
+      ScrollTrigger.create({
+        trigger: '#testimonial-label',
+        start: 'top 80%',
+        once: true,
+        onEnter: () => gsap.to('#testimonial-label', {
+          opacity: 1, x: 0,
+          duration: 0.75, ease: 'power3.out',
+        }),
+      });
+
+      // Quote: word-by-word cascade reveal
+      const quoteEl = document.getElementById('testimonial-quote');
+      if (quoteEl) {
+        const bq = quoteEl.querySelector('blockquote');
+        const caption = quoteEl.querySelector('figcaption');
+        // Split into masked word spans
+        const qWords = bq.textContent.trim().split(/\s+/);
+        bq.innerHTML = qWords.map(w =>
+          `<span style="display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:0.06em">` +
+          `<span class="tq-word" style="display:inline-block">${w}</span></span>`
+        ).join(' ');
+        if (caption) gsap.set(caption, { opacity: 0, y: 18 });
+        ScrollTrigger.create({
+          trigger: quoteEl,
+          start: 'top 82%',
+          once: true,
+          onEnter: () => {
+            gsap.from(bq.querySelectorAll('.tq-word'), {
+              y: '110%',
+              duration: 0.65,
+              stagger: 0.022,
+              ease: 'power3.out',
+            });
+            if (caption) {
+              gsap.to(caption, {
+                opacity: 1, y: 0,
+                duration: 0.8, ease: 'power3.out',
+                delay: qWords.length * 0.022 * 0.45,
+              });
+            }
+          },
+        });
+      }
+
+      // Stats box: scale + elastic pop-in
+      const statsEl = document.getElementById('testimonial-stats');
+      if (statsEl) {
+        gsap.set(statsEl, { opacity: 0, scale: 0.75, y: 40 });
+        ScrollTrigger.create({
+          trigger: statsEl,
+          start: 'top 80%',
+          once: true,
+          onEnter: () => gsap.to(statsEl, {
+            opacity: 1, scale: 1, y: 0,
+            duration: 1.0, ease: 'elastic.out(1, 0.55)',
+          }),
+        });
+      }
+
+      // Stat number elements: bounce in
+      gsap.set('.stat-animate', { opacity: 0, scale: 0.3, y: 20 });
+      ScrollTrigger.create({
+        trigger: '#testimonial-stats',
+        start: 'top 78%',
+        once: true,
+        onEnter: () => gsap.to('.stat-animate', {
+          opacity: 1, scale: 1, y: 0,
+          stagger: 0.18,
+          duration: 0.95,
+          ease: 'elastic.out(1.1, 0.5)',
+          delay: 0.3,
+        }),
+      });
+
+      // ── 5. Marquee: scaleY wipe entrance ─────────────────────────────
+      gsap.set('.marquee-wrapper', { scaleY: 0, transformOrigin: 'top' });
+      ScrollTrigger.create({
+        trigger: '.marquee-wrapper',
+        start: 'top 93%',
+        once: true,
+        onEnter: () => {
+          gsap.to('.marquee-wrapper', { scaleY: 1, duration: 0.5, ease: 'power3.out' });
+          gsap.from('.marquee-item', {
+            opacity: 0, x: 24,
+            stagger: 0.04,
+            duration: 0.45,
+            ease: 'power2.out',
+            delay: 0.25,
+          });
+        },
+      });
+
+      // ── 6. Resources articles: stagger with counter-rotation ─────────
+      const articles = gsap.utils.toArray('.scroll-article');
+      articles.forEach((art, i) => {
+        const dir = i % 2 === 0 ? -2.5 : 2.5;
+        gsap.set(art, { opacity: 0, y: 65, rotateZ: dir });
+      });
+      ScrollTrigger.create({
+        trigger: '#resources-grid',
+        start: 'top 83%',
+        once: true,
+        onEnter: () => gsap.to(articles, {
+          opacity: 1, y: 0, rotateZ: 0,
+          stagger: 0.14,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'rotateZ',
+        }),
+      });
+
+      // ── 7. CTA heading: slide-up reveal + sibling pop-in ────────────────
+      const ctaHeading = document.getElementById('cta-heading');
+      if (ctaHeading) {
+        gsap.from(ctaHeading, {
+          scrollTrigger: { trigger: ctaHeading, start: 'top 92%', once: true },
+          opacity: 0, y: 40, duration: 0.85, ease: 'power3.out',
+          immediateRender: false,
+        });
+        // Siblings: paragraph and the magnetic-wrap div (which now wraps the button)
+        const ctaParent = ctaHeading.parentElement;
+        const ctaSiblings = Array.from(ctaParent.children).filter(el => el !== ctaHeading);
+        gsap.from(ctaSiblings, {
+          scrollTrigger: { trigger: ctaHeading, start: 'top 90%', once: true },
+          opacity: 0, y: 30, scale: 0.95,
+          stagger: 0.12, duration: 0.7, ease: 'back.out(1.5)', delay: 0.35,
+          immediateRender: false,
+        });
+      }
+
+      // ── 8. Hero blob scrub parallax ───────────────────────────────────
+      gsap.to('.animate-float', {
+        scrollTrigger: {
+          trigger: '#main-content',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1.2,
+        },
+        y: -70,
+        ease: 'none',
+      });
+
+      // ── 9. Footer columns stagger in ─────────────────────────────────
+      gsap.from('footer .max-w-container-max > *', {
+        scrollTrigger: { trigger: 'footer', start: 'top 95%', once: true },
+        opacity: 0,
+        y: 35,
+        stagger: 0.1,
+        duration: 0.7,
+        ease: 'power2.out',
+      });
+
+      // ── 10. Nav shrink on scroll ──────────────────────────────────────
+      const header = document.querySelector('header[role="banner"]');
+      if (header) {
+        ScrollTrigger.create({
+          start: 'top -80px',
+          onUpdate: (self) => {
+            if (self.direction === 1) header.classList.add('nav-scrolled');
+            else if (window.scrollY < 80) header.classList.remove('nav-scrolled');
+          },
+        });
+      }
+    });
   </script>
+
+  <!-- Custom cursor -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
 
 </body>
 </html>

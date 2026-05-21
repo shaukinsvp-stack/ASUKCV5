@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who We Support – Alliance Street</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'deep-navy': '#01203F',
+            'accent-lavender': '#B590FF',
+            'surface': '#faf9f8',
+            'surface-cream': '#f0ede8',
+            'muted-steel': '#6b7a8d',
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            body: ['Hanken Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :focus-visible { outline: 2px solid #B590FF; outline-offset: 3px; }
+    /* Custom cursor */
+    body { /* default cursor kept */ }
+    #cursor-dot { position:fixed;width:7px;height:7px;background:#B590FF;border-radius:50%;pointer-events:none;z-index:9999;top:0;left:0;transform:translate(-50%,-50%);mix-blend-mode:multiply; }
+    #cursor-ring { position:fixed;width:38px;height:38px;border:1.5px solid rgba(181,144,255,0.55);border-radius:50%;pointer-events:none;z-index:9998;top:0;left:0;transform:translate(-50%,-50%);transition:width 0.3s,height 0.3s,border-color 0.3s,background-color 0.3s; }
+    .magnetic-btn { display:inline-block; }
+    .tilt-card { will-change:transform; }
+    .nav-scrolled { box-shadow:0 4px 24px rgba(0,0,0,0.08)!important;background-color:rgba(255,255,255,0.97)!important;backdrop-filter:blur(12px)!important; }
+    .clip-word { display:inline-block; }
+
+    /* ── Mobile responsive overrides ── */
+    @media (max-width: 767px) {
+      body { overflow-x: hidden; }
+      section { padding-top: 56px !important; padding-bottom: 56px !important; }
+      h1.text-5xl, h1.text-6xl { font-size: 2rem !important; line-height: 1.2 !important; }
+      h2.text-4xl { font-size: 1.625rem !important; line-height: 1.2 !important; }
+      h2.text-3xl { font-size: 1.375rem !important; line-height: 1.25 !important; }
+      .px-10 { padding-left: 1rem !important; padding-right: 1rem !important; }
+      .max-w-7xl { padding-left: 1rem; padding-right: 1rem; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-deep-navy font-body antialiased">
+
+  <!-- Top bar -->
+  <div class="bg-gray-50 py-2 border-b border-gray-200 hidden md:block">
+    <div class="max-w-7xl mx-auto px-10 flex justify-between items-center text-sm text-gray-500">
+      <div class="flex gap-6">
+        <a href="tel:+440000000000" class="hover:text-accent-lavender transition-colors">&#128222; 0000000000</a>
+        <a href="mailto:info@alliancestreet.com" class="hover:text-accent-lavender transition-colors">&#9993; info@alliancestreet.com</a>
+      </div>
+      <p class="italic">Helping Business Thrive Since 2003</p>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <header class="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 md:px-10 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-xl font-black text-deep-navy tracking-tight font-display">ALLIANCE STREET</a>
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold">
+        <a href="who-we-support.html" class="text-accent-lavender border-b-2 border-accent-lavender pb-0.5">Who We Support</a>
+        <a href="services.html" class="text-gray-600 hover:text-accent-lavender transition-colors">Services</a>
+        <a href="switch-accountant.html" class="text-gray-600 hover:text-accent-lavender transition-colors">Switch Accountant</a>
+        <a href="resources.html" class="text-gray-600 hover:text-accent-lavender transition-colors">Resources</a>
+        <a href="about.html" class="text-gray-600 hover:text-accent-lavender transition-colors">About Us</a>
+        <a href="contact.html" class="text-gray-600 hover:text-accent-lavender transition-colors">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="contact.html" class="hidden sm:inline-block bg-deep-navy text-white px-6 py-2.5 rounded text-sm font-semibold hover:opacity-90 transition-all cursor-pointer">Book a Discovery Call</a>
+        <button id="menu-button" type="button" class="lg:hidden p-2 rounded hover:bg-gray-100 transition-colors cursor-pointer" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-deep-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 z-[100] opacity-0 pointer-events-none transition-opacity duration-300" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div id="menu-backdrop" class="absolute inset-0 bg-deep-navy/60 backdrop-blur-sm"></div>
+    <div id="menu-panel" class="absolute right-0 top-0 bottom-0 w-4/5 max-w-sm bg-white shadow-2xl flex flex-col translate-x-full transition-transform duration-300 ease-in-out">
+      <div class="flex justify-between items-center px-6 py-5 border-b border-gray-100">
+        <span class="text-xl font-black text-deep-navy font-display">Menu</span>
+        <button id="menu-close" type="button" class="p-2 rounded hover:bg-gray-100 transition-colors cursor-pointer" aria-label="Close navigation menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-deep-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav class="flex-1 overflow-y-auto px-4 py-6 space-y-1">
+        <a href="who-we-support.html" class="flex items-center justify-between py-3 px-4 text-sm font-bold text-accent-lavender bg-gray-50 rounded transition-colors cursor-pointer">Who We Support <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+        <a href="services.html" class="flex items-center justify-between py-3 px-4 text-sm font-semibold text-gray-600 hover:text-deep-navy hover:bg-gray-50 rounded transition-colors cursor-pointer">Services <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+        <a href="switch-accountant.html" class="flex items-center justify-between py-3 px-4 text-sm font-semibold text-gray-600 hover:text-deep-navy hover:bg-gray-50 rounded transition-colors cursor-pointer">Switch Accountant <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+        <a href="resources.html" class="flex items-center justify-between py-3 px-4 text-sm font-semibold text-gray-600 hover:text-deep-navy hover:bg-gray-50 rounded transition-colors cursor-pointer">Resources <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+        <a href="about.html" class="flex items-center justify-between py-3 px-4 text-sm font-semibold text-gray-600 hover:text-deep-navy hover:bg-gray-50 rounded transition-colors cursor-pointer">About Us <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+        <a href="contact.html" class="flex items-center justify-between py-3 px-4 text-sm font-semibold text-gray-600 hover:text-deep-navy hover:bg-gray-50 rounded transition-colors cursor-pointer">Contact <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+      </nav>
+      <div class="px-6 py-6 border-t border-gray-100 space-y-3">
+        <a href="tel:+440000000000" class="flex items-center gap-2 text-sm text-gray-600 hover:text-accent-lavender transition-colors">&#128222; 0000000000</a>
+        <a href="contact.html" class="block w-full bg-deep-navy text-white px-6 py-3 rounded text-sm font-semibold text-center hover:opacity-90 transition-all cursor-pointer">Book a Discovery Call</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var btn = document.getElementById('menu-button');
+      var menu = document.getElementById('mobile-menu');
+      var panel = document.getElementById('menu-panel');
+      var close = document.getElementById('menu-close');
+      var backdrop = document.getElementById('menu-backdrop');
+      function openMenu() { menu.classList.remove('opacity-0','pointer-events-none'); menu.setAttribute('aria-hidden','false'); panel.classList.remove('translate-x-full'); btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; setTimeout(function(){close.focus();},50); }
+      function closeMenu() { panel.classList.add('translate-x-full'); menu.setAttribute('aria-hidden','true'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; setTimeout(function(){ menu.classList.add('opacity-0','pointer-events-none'); },300); btn.focus(); }
+      btn.addEventListener('click', openMenu);
+      close.addEventListener('click', closeMenu);
+      backdrop.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', function(e){ if(e.key==='Escape' && btn.getAttribute('aria-expanded')==='true') closeMenu(); });
+    })();
+  </script>
+
+  <!-- Hero -->
+  <section class="bg-deep-navy text-white py-14 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 md:px-10">
+      <div class="max-w-3xl">
+        <span class="inline-block bg-accent-lavender/20 text-accent-lavender text-sm font-semibold px-4 py-1.5 rounded-full mb-6 tracking-wide uppercase">Who We Support</span>
+        <h1 class="font-display font-extrabold leading-tight mb-6">
+          We Support Every<br/>Type of Business
+        </h1>
+        <p class="text-gray-300 text-lg md:text-xl leading-relaxed max-w-2xl">
+          Whether you're a freelancer just starting out or an established SME looking for a more reliable accounting partner, Alliance Street has the expertise and the approach to support your growth.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Breadcrumb -->
+  <div class="bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 md:px-10 py-3 text-sm text-gray-400">
+      <a href="index.html" class="hover:text-accent-lavender transition-colors">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-deep-navy font-medium">Who We Support</span>
+    </div>
+  </div>
+
+  <!-- Business Types Grid -->
+  <section class="py-14 md:py-24 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 md:px-10">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-4xl font-bold text-deep-navy mb-4">Built for Businesses Like Yours</h2>
+        <p class="text-muted-steel text-lg max-w-2xl mx-auto leading-relaxed">
+          We work with businesses of all shapes and sizes. Our services are tailored to your structure, your industry, and your goals.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Sole Traders -->
+        <div class="bg-white rounded-xl border border-gray-100 p-8 hover:shadow-lg transition-all duration-300 cursor-pointer group tilt-card">
+          <div class="w-14 h-14 bg-accent-lavender/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent-lavender/20 transition-colors">
+            <svg class="w-7 h-7 text-accent-lavender" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-deep-navy mb-3">Sole Traders</h3>
+          <p class="text-muted-steel leading-relaxed text-sm">
+            Running a business on your own is rewarding but demanding. We handle your bookkeeping, self-assessment returns, and tax planning so you can focus on your clients and growth — not spreadsheets.
+          </p>
+          <ul class="mt-5 space-y-2">
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Self-assessment tax returns
+            </li>
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Income and expense tracking
+            </li>
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              VAT registration guidance
+            </li>
+          </ul>
+        </div>
+
+        <!-- Limited Companies -->
+        <div class="bg-white rounded-xl border border-gray-100 p-8 hover:shadow-lg transition-all duration-300 cursor-pointer group tilt-card">
+          <div class="w-14 h-14 bg-accent-lavender/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent-lavender/20 transition-colors">
+            <svg class="w-7 h-7 text-accent-lavender" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-deep-navy mb-3">Limited Companies</h3>
+          <p class="text-muted-steel leading-relaxed text-sm">
+            From statutory accounts to corporation tax filings and Companies House submissions, we provide end-to-end financial management for limited companies across all industries.
+          </p>
+          <ul class="mt-5 space-y-2">
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Statutory accounts preparation
+            </li>
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Corporation tax returns
+            </li>
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Companies House compliance
+            </li>
+          </ul>
+        </div>
+
+        <!-- Partnerships -->
+        <div class="bg-white rounded-xl border border-gray-100 p-8 hover:shadow-lg transition-all duration-300 cursor-pointer group tilt-card">
+          <div class="w-14 h-14 bg-accent-lavender/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent-lavender/20 transition-colors">
+            <svg class="w-7 h-7 text-accent-lavender" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-deep-navy mb-3">Partnerships</h3>
+          <p class="text-muted-steel leading-relaxed text-sm">
+            Managing shared finances in a partnership requires clarity and precision. We handle partnership accounts, profit allocation records, and individual tax obligations for each partner.
+          </p>
+          <ul class="mt-5 space-y-2">
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Partnership tax returns (SA800)
+            </li>
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Profit and loss allocation
+            </li>
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Partner capital accounts
+            </li>
+          </ul>
+        </div>
+
+        <!-- Startups -->
+        <div class="bg-white rounded-xl border border-gray-100 p-8 hover:shadow-lg transition-all duration-300 cursor-pointer group tilt-card">
+          <div class="w-14 h-14 bg-accent-lavender/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent-lavender/20 transition-colors">
+            <svg class="w-7 h-7 text-accent-lavender" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-deep-navy mb-3">Startups</h3>
+          <p class="text-muted-steel leading-relaxed text-sm">
+            Getting financial foundations right from day one sets your startup up for success. We help new businesses structure their finances, understand their obligations, and plan for growth.
+          </p>
+          <ul class="mt-5 space-y-2">
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Business structure advice
+            </li>
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Initial bookkeeping setup
+            </li>
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Cash flow forecasting
+            </li>
+          </ul>
+        </div>
+
+        <!-- Established SMEs -->
+        <div class="bg-white rounded-xl border border-gray-100 p-8 hover:shadow-lg transition-all duration-300 cursor-pointer group tilt-card">
+          <div class="w-14 h-14 bg-accent-lavender/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent-lavender/20 transition-colors">
+            <svg class="w-7 h-7 text-accent-lavender" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-deep-navy mb-3">Established SMEs</h3>
+          <p class="text-muted-steel leading-relaxed text-sm">
+            Growing businesses need more than basic bookkeeping. We provide strategic financial support, management reporting, and proactive advice to help established SMEs scale with confidence.
+          </p>
+          <ul class="mt-5 space-y-2">
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Monthly management accounts
+            </li>
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Year-end financial statements
+            </li>
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Strategic financial planning
+            </li>
+          </ul>
+        </div>
+
+        <!-- Freelancers -->
+        <div class="bg-white rounded-xl border border-gray-100 p-8 hover:shadow-lg transition-all duration-300 cursor-pointer group tilt-card">
+          <div class="w-14 h-14 bg-accent-lavender/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent-lavender/20 transition-colors">
+            <svg class="w-7 h-7 text-accent-lavender" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-deep-navy mb-3">Freelancers &amp; Contractors</h3>
+          <p class="text-muted-steel leading-relaxed text-sm">
+            Freelancers and contractors have unique tax situations, including IR35 considerations, expenses management, and variable income. We make sure you're compliant and keeping more of what you earn.
+          </p>
+          <ul class="mt-5 space-y-2">
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              IR35 status guidance
+            </li>
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Expenses and allowances optimisation
+            </li>
+            <li class="flex items-center gap-2 text-sm text-gray-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-lavender flex-shrink-0"></span>
+              Quarterly tax planning
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why businesses choose us -->
+  <section class="py-14 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-10">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-4xl font-bold text-deep-navy mb-4">Why Businesses Choose Alliance Street</h2>
+        <p class="text-muted-steel text-lg max-w-2xl mx-auto leading-relaxed">
+          Hundreds of businesses across the UK trust us with their finances. Here's what sets us apart from the rest.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+        <div class="text-center group">
+          <div class="w-20 h-20 bg-deep-navy rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-accent-lavender transition-colors duration-300">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-deep-navy mb-3">Tailored Service</h3>
+          <p class="text-muted-steel leading-relaxed">
+            No two businesses are the same. We take the time to understand your specific situation and build an accounting service that fits your needs — not a one-size-fits-all package.
+          </p>
+        </div>
+
+        <div class="text-center group">
+          <div class="w-20 h-20 bg-deep-navy rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-accent-lavender transition-colors duration-300">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-deep-navy mb-3">Fixed Monthly Fees</h3>
+          <p class="text-muted-steel leading-relaxed">
+            Unpredictable accounting bills are a thing of the past. With Alliance Street, you pay a clear, fixed monthly fee — so you always know exactly what to budget for, with no hidden costs.
+          </p>
+        </div>
+
+        <div class="text-center group">
+          <div class="w-20 h-20 bg-deep-navy rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-accent-lavender transition-colors duration-300">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-deep-navy mb-3">Dedicated Accountant</h3>
+          <p class="text-muted-steel leading-relaxed">
+            You'll work with a single dedicated accountant who knows your business inside out. No call centres, no being passed around — just a consistent, knowledgeable point of contact.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries we serve -->
+  <section class="py-14 md:py-20 bg-surface-cream">
+    <div class="max-w-7xl mx-auto px-4 md:px-10">
+      <div class="text-center mb-12">
+        <h2 class="font-display text-3xl font-bold text-deep-navy mb-4">Industries We Serve</h2>
+        <p class="text-muted-steel max-w-xl mx-auto">We have experience across a wide range of industries, so we understand the specific challenges and opportunities your sector presents.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="bg-white border border-gray-200 text-deep-navy text-sm font-medium px-5 py-2.5 rounded-full hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-default">Retail &amp; E-Commerce</span>
+        <span class="bg-white border border-gray-200 text-deep-navy text-sm font-medium px-5 py-2.5 rounded-full hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-default">Construction &amp; Trades</span>
+        <span class="bg-white border border-gray-200 text-deep-navy text-sm font-medium px-5 py-2.5 rounded-full hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-default">Hospitality &amp; Catering</span>
+        <span class="bg-white border border-gray-200 text-deep-navy text-sm font-medium px-5 py-2.5 rounded-full hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-default">Professional Services</span>
+        <span class="bg-white border border-gray-200 text-deep-navy text-sm font-medium px-5 py-2.5 rounded-full hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-default">Healthcare &amp; Wellness</span>
+        <span class="bg-white border border-gray-200 text-deep-navy text-sm font-medium px-5 py-2.5 rounded-full hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-default">Technology &amp; IT</span>
+        <span class="bg-white border border-gray-200 text-deep-navy text-sm font-medium px-5 py-2.5 rounded-full hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-default">Creative &amp; Media</span>
+        <span class="bg-white border border-gray-200 text-deep-navy text-sm font-medium px-5 py-2.5 rounded-full hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-default">Property &amp; Real Estate</span>
+        <span class="bg-white border border-gray-200 text-deep-navy text-sm font-medium px-5 py-2.5 rounded-full hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-default">Transport &amp; Logistics</span>
+        <span class="bg-white border border-gray-200 text-deep-navy text-sm font-medium px-5 py-2.5 rounded-full hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-default">Manufacturing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="py-14 md:py-20 bg-deep-navy">
+    <div class="max-w-4xl mx-auto px-4 md:px-10 text-center">
+      <h2 class="font-display text-4xl font-bold text-white mb-5">Ready to Get Started?</h2>
+      <p class="text-gray-300 text-lg mb-10 leading-relaxed">
+        Book a free 30-minute discovery call and find out how Alliance Street can support your business. No obligation, no jargon — just honest advice.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="contact.html" class="bg-accent-lavender text-white px-8 py-4 rounded font-semibold text-lg hover:opacity-90 transition-all cursor-pointer inline-block magnetic-btn">Book a Discovery Call</a>
+        <a href="services.html" class="bg-white/10 text-white border border-white/20 px-8 py-4 rounded font-semibold text-lg hover:bg-white/20 transition-all cursor-pointer inline-block magnetic-btn">View Our Services</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <script>
+  window.addEventListener('load', function() {
+    if (typeof gsap === 'undefined') return;
+    if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+
+    // ── Helper: clip-path word reveal
+    function clipReveal(el, stagger, startPos) {
+      if (!el) return;
+      var words = el.textContent.trim().split(/\s+/);
+      el.innerHTML = words.map(function(w) {
+        return '<span style="display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:0.08em"><span class="clip-word" style="display:inline-block">' + w + '</span></span>';
+      }).join(' ');
+      ScrollTrigger.create({
+        trigger: el, start: startPos || 'top 82%', once: true,
+        onEnter: function() {
+          gsap.from(el.querySelectorAll('.clip-word'), {
+            y: '115%', duration: 0.78, stagger: stagger || 0.06, ease: 'power4.out',
+          });
+        },
+      });
+    }
+
+    // ── Custom Cursor
+    var dot = document.getElementById('cursor-dot');
+    var ring = document.getElementById('cursor-ring');
+    if (dot && ring && window.matchMedia('(pointer: fine)').matches) {
+      var mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+      document.addEventListener('mousemove', function(e) {
+        mouseX = e.clientX; mouseY = e.clientY;
+        gsap.set(dot, { x: mouseX, y: mouseY });
+      });
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      (function animateRing() {
+        ringX = lerp(ringX, mouseX, 0.12);
+        ringY = lerp(ringY, mouseY, 0.12);
+        gsap.set(ring, { x: ringX, y: ringY });
+        requestAnimationFrame(animateRing);
+      })();
+      document.querySelectorAll('a, button, .tilt-card, summary').forEach(function(el) {
+        el.addEventListener('mouseenter', function() { gsap.to(ring, { width: 56, height: 56, borderColor: 'rgba(181,144,255,0.8)', duration: 0.3 }); });
+        el.addEventListener('mouseleave', function() { gsap.to(ring, { width: 38, height: 38, borderColor: 'rgba(181,144,255,0.55)', duration: 0.4 }); });
+      });
+      document.querySelectorAll('.magnetic-btn').forEach(function(el) {
+        el.addEventListener('mouseenter', function() { gsap.to(ring, { width: 72, height: 72, backgroundColor: 'rgba(181,144,255,0.12)', borderColor: '#B590FF', duration: 0.3 }); });
+        el.addEventListener('mouseleave', function() { gsap.to(ring, { width: 38, height: 38, backgroundColor: 'transparent', borderColor: 'rgba(181,144,255,0.55)', duration: 0.4 }); });
+      });
+      document.addEventListener('mouseleave', function() { gsap.to([dot, ring], { opacity: 0, duration: 0.3 }); });
+      document.addEventListener('mouseenter', function() { gsap.to([dot, ring], { opacity: 1, duration: 0.3 }); });
+    }
+
+    // ── Magnetic Buttons
+    document.querySelectorAll('.magnetic-btn').forEach(function(btn) {
+      btn.addEventListener('mousemove', function(e) {
+        var rect = this.getBoundingClientRect();
+        var dx = e.clientX - (rect.left + rect.width / 2);
+        var dy = e.clientY - (rect.top + rect.height / 2);
+        gsap.to(this, { x: dx * 0.35, y: dy * 0.35, duration: 0.35, ease: 'power2.out' });
+      });
+      btn.addEventListener('mouseleave', function() {
+        gsap.to(this, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.5)' });
+      });
+    });
+
+    // ── 3D Card Tilt
+    document.querySelectorAll('.tilt-card').forEach(function(card) {
+      card.style.transformStyle = 'preserve-3d';
+      card.addEventListener('mousemove', function(e) {
+        var rect = this.getBoundingClientRect();
+        var x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        var y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        gsap.to(this, {
+          rotateY: x * 12, rotateX: -y * 12, transformPerspective: 900,
+          duration: 0.4, ease: 'power2.out',
+          boxShadow: (-x * 10) + 'px ' + (y * 10) + 'px 30px rgba(181,144,255,0.18)',
+        });
+      });
+      card.addEventListener('mouseleave', function() {
+        gsap.to(this, { rotateY: 0, rotateX: 0, boxShadow: 'none', duration: 0.7, ease: 'elastic.out(1, 0.5)' });
+      });
+    });
+
+    // ── Nav shrink on scroll
+    var header = document.querySelector('header');
+    if (header && typeof ScrollTrigger !== 'undefined') {
+      ScrollTrigger.create({
+        start: 'top -80px',
+        onUpdate: function(self) {
+          if (self.direction === 1) header.classList.add('nav-scrolled');
+          else if (window.scrollY < 80) header.classList.remove('nav-scrolled');
+        },
+      });
+    }
+
+    // ── PAGE-SPECIFIC ANIMATIONS ──
+    // Hero
+    gsap.from('section:first-of-type h1', { opacity: 0, y: 60, duration: 1, ease: 'power3.out', delay: 0.2 });
+    gsap.from('section:first-of-type p', { opacity: 0, y: 40, duration: 0.8, ease: 'power2.out', delay: 0.5 });
+    gsap.from('section:first-of-type a', { opacity: 0, scale: 0.9, duration: 0.7, ease: 'back.out(1.5)', delay: 0.7 });
+
+    // Business cards 3D flip-in batch
+    gsap.utils.toArray('.tilt-card').forEach(function(card) {
+      gsap.set(card, { opacity: 0, y: 70, rotateX: 22, transformPerspective: 1000, transformOrigin: 'top center' });
+    });
+    if (typeof ScrollTrigger !== 'undefined') {
+      ScrollTrigger.batch('.tilt-card', {
+        onEnter: function(batch) {
+          gsap.to(batch, { opacity: 1, y: 0, rotateX: 0, duration: 0.85, stagger: 0.13, ease: 'power3.out' });
+        },
+        start: 'top 85%',
+        once: true,
+      });
+    }
+
+    // Section headings clip reveal
+    clipReveal(document.querySelector('.py-24.bg-surface .text-center h2'));
+    clipReveal(document.querySelector('.py-24.bg-white .text-center h2'));
+    clipReveal(document.querySelector('.py-20.bg-surface-cream .text-center h2'));
+    clipReveal(document.querySelector('.py-20.bg-deep-navy .text-center h2'));
+
+    // 3 reason cards
+    if (typeof ScrollTrigger !== 'undefined') {
+      gsap.from('.py-24.bg-white .grid .text-center', {
+        y: 50, opacity: 0, duration: 0.8, stagger: 0.15, ease: 'power2.out',
+        scrollTrigger: { trigger: '.py-24.bg-white .grid', start: 'top 80%', once: true },
+      });
+    }
+
+    // Industries tag items
+    if (typeof ScrollTrigger !== 'undefined') {
+      gsap.from('.py-20.bg-surface-cream .flex.flex-wrap span', {
+        opacity: 0, scale: 0.8, duration: 0.5, stagger: 0.07, ease: 'back.out(1.5)',
+        scrollTrigger: { trigger: '.py-20.bg-surface-cream .flex.flex-wrap', start: 'top 80%', once: true },
+      });
+    }
+
+    // CTA button pop
+    if (typeof ScrollTrigger !== 'undefined') {
+      gsap.from('.magnetic-btn', {
+        opacity: 0, scale: 0.9, duration: 0.6, stagger: 0.1, ease: 'back.out(1.5)',
+        scrollTrigger: { trigger: '.py-20.bg-deep-navy', start: 'top 80%', once: true },
+      });
+    }
+  });
+  </script>
+
+  <!-- Footer -->
+  <footer class="bg-gray-50 border-t border-gray-200 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 md:px-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+      <div>
+        <p class="text-xl font-black text-deep-navy mb-4 font-display">ALLIANCE STREET</p>
+        <p class="text-gray-500 text-sm leading-relaxed">Professional accounting and bookkeeping services for businesses across the UK.</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-deep-navy mb-4">Services</h4>
+        <ul class="space-y-2 text-sm text-gray-500">
+          <li><a href="services.html" class="hover:text-accent-lavender transition-colors">Bookkeeping</a></li>
+          <li><a href="services.html" class="hover:text-accent-lavender transition-colors">Year-End Accounts</a></li>
+          <li><a href="services.html" class="hover:text-accent-lavender transition-colors">Bank Reconciliation</a></li>
+          <li><a href="services.html" class="hover:text-accent-lavender transition-colors">Financial Statements</a></li>
+          <li><a href="services.html" class="hover:text-accent-lavender transition-colors">VAT Record Keeping</a></li>
+          <li><a href="services.html" class="hover:text-accent-lavender transition-colors">Cash Flow Tracking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-deep-navy mb-4">Company</h4>
+        <ul class="space-y-2 text-sm text-gray-500">
+          <li><a href="about.html" class="hover:text-accent-lavender transition-colors">About Us</a></li>
+          <li><a href="who-we-support.html" class="hover:text-accent-lavender transition-colors">Who We Support</a></li>
+          <li><a href="switch-accountant.html" class="hover:text-accent-lavender transition-colors">Switch Accountant</a></li>
+          <li><a href="resources.html" class="hover:text-accent-lavender transition-colors">Resources</a></li>
+          <li><a href="contact.html" class="hover:text-accent-lavender transition-colors">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-deep-navy mb-4">Contact</h4>
+        <ul class="space-y-2 text-sm text-gray-500">
+          <li>&#128222; <a href="tel:+440000000000" class="hover:text-accent-lavender">0000000000</a></li>
+          <li>&#9993; <a href="mailto:info@alliancestreet.com" class="hover:text-accent-lavender">info@alliancestreet.com</a></li>
+          <li>&#128336; Mon–Fri: 9am–5:30pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 md:px-10 pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-3 text-sm text-gray-400">
+      <p>&#169; Alliance Street 2024. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-deep-navy transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-deep-navy transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

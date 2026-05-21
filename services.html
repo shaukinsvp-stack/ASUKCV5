@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services – Alliance Street</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'deep-navy': '#01203F',
+            'accent-lavender': '#B590FF',
+            'surface': '#faf9f8',
+            'surface-cream': '#f0ede8',
+            'muted-steel': '#6b7a8d',
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            body: ['Hanken Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :focus-visible { outline: 2px solid #B590FF; outline-offset: 3px; }
+    /* Custom cursor */
+    body { /* default cursor kept */ }
+    #cursor-dot { position:fixed;width:7px;height:7px;background:#B590FF;border-radius:50%;pointer-events:none;z-index:9999;top:0;left:0;transform:translate(-50%,-50%);mix-blend-mode:multiply; }
+    #cursor-ring { position:fixed;width:38px;height:38px;border:1.5px solid rgba(181,144,255,0.55);border-radius:50%;pointer-events:none;z-index:9998;top:0;left:0;transform:translate(-50%,-50%);transition:width 0.3s,height 0.3s,border-color 0.3s,background-color 0.3s; }
+    .magnetic-btn { display:inline-block; }
+    .tilt-card { will-change:transform; }
+    .nav-scrolled { box-shadow:0 4px 24px rgba(0,0,0,0.08)!important;background-color:rgba(255,255,255,0.97)!important;backdrop-filter:blur(12px)!important; }
+    .clip-word { display:inline-block; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+    /* ── Mobile responsive overrides ── */
+    @media (max-width: 767px) {
+      body { overflow-x: hidden; }
+      section { padding-top: 56px !important; padding-bottom: 56px !important; }
+      h1.text-5xl, h1.font-extrabold { font-size: 2rem !important; line-height: 1.2 !important; }
+      h2.text-4xl { font-size: 1.625rem !important; line-height: 1.2 !important; }
+      .px-10 { padding-left: 1rem !important; padding-right: 1rem !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-deep-navy font-body antialiased">
+
+  <!-- Top bar -->
+  <div class="bg-gray-50 py-2 border-b border-gray-200 hidden md:block">
+    <div class="max-w-7xl mx-auto px-10 flex justify-between items-center text-sm text-gray-500">
+      <div class="flex gap-6">
+        <a href="tel:+440000000000" class="hover:text-accent-lavender transition-colors">&#128222; 0000000000</a>
+        <a href="mailto:info@alliancestreet.com" class="hover:text-accent-lavender transition-colors">&#9993; info@alliancestreet.com</a>
+      </div>
+      <p class="italic">Helping Business Thrive Since 2003</p>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <header class="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 md:px-10 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-xl font-black text-deep-navy tracking-tight font-display">ALLIANCE STREET</a>
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold">
+        <a href="who-we-support.html" class="text-gray-600 hover:text-accent-lavender transition-colors">Who We Support</a>
+        <a href="services.html" class="text-accent-lavender border-b-2 border-accent-lavender pb-0.5">Services</a>
+        <a href="switch-accountant.html" class="text-gray-600 hover:text-accent-lavender transition-colors">Switch Accountant</a>
+        <a href="resources.html" class="text-gray-600 hover:text-accent-lavender transition-colors">Resources</a>
+        <a href="about.html" class="text-gray-600 hover:text-accent-lavender transition-colors">About Us</a>
+        <a href="contact.html" class="text-gray-600 hover:text-accent-lavender transition-colors">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="contact.html" class="hidden sm:inline-block bg-deep-navy text-white px-6 py-2.5 rounded text-sm font-semibold hover:opacity-90 transition-all cursor-pointer">Book a Discovery Call</a>
+        <button id="menu-button" type="button" class="lg:hidden p-2 rounded hover:bg-gray-100 transition-colors cursor-pointer" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-deep-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 z-[100] opacity-0 pointer-events-none transition-opacity duration-300" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div id="menu-backdrop" class="absolute inset-0 bg-deep-navy/60 backdrop-blur-sm"></div>
+    <div id="menu-panel" class="absolute right-0 top-0 bottom-0 w-4/5 max-w-sm bg-white shadow-2xl flex flex-col translate-x-full transition-transform duration-300 ease-in-out">
+      <div class="flex justify-between items-center px-6 py-5 border-b border-gray-100">
+        <span class="text-xl font-black text-deep-navy font-display">Menu</span>
+        <button id="menu-close" type="button" class="p-2 rounded hover:bg-gray-100 transition-colors cursor-pointer" aria-label="Close navigation menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-deep-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav class="flex-1 overflow-y-auto px-4 py-6 space-y-1">
+        <a href="who-we-support.html" class="flex items-center justify-between py-3 px-4 text-sm font-semibold text-gray-600 hover:text-deep-navy hover:bg-gray-50 rounded transition-colors cursor-pointer">Who We Support <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+        <a href="services.html" class="flex items-center justify-between py-3 px-4 text-sm font-bold text-accent-lavender bg-gray-50 rounded transition-colors cursor-pointer">Services <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+        <a href="switch-accountant.html" class="flex items-center justify-between py-3 px-4 text-sm font-semibold text-gray-600 hover:text-deep-navy hover:bg-gray-50 rounded transition-colors cursor-pointer">Switch Accountant <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+        <a href="resources.html" class="flex items-center justify-between py-3 px-4 text-sm font-semibold text-gray-600 hover:text-deep-navy hover:bg-gray-50 rounded transition-colors cursor-pointer">Resources <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+        <a href="about.html" class="flex items-center justify-between py-3 px-4 text-sm font-semibold text-gray-600 hover:text-deep-navy hover:bg-gray-50 rounded transition-colors cursor-pointer">About Us <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+        <a href="contact.html" class="flex items-center justify-between py-3 px-4 text-sm font-semibold text-gray-600 hover:text-deep-navy hover:bg-gray-50 rounded transition-colors cursor-pointer">Contact <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+      </nav>
+      <div class="px-6 py-6 border-t border-gray-100 space-y-3">
+        <a href="tel:+440000000000" class="flex items-center gap-2 text-sm text-gray-600 hover:text-accent-lavender transition-colors">&#128222; 0000000000</a>
+        <a href="contact.html" class="block w-full bg-deep-navy text-white px-6 py-3 rounded text-sm font-semibold text-center hover:opacity-90 transition-all cursor-pointer">Book a Discovery Call</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var btn = document.getElementById('menu-button');
+      var menu = document.getElementById('mobile-menu');
+      var panel = document.getElementById('menu-panel');
+      var close = document.getElementById('menu-close');
+      var backdrop = document.getElementById('menu-backdrop');
+      function openMenu() { menu.classList.remove('opacity-0','pointer-events-none'); menu.setAttribute('aria-hidden','false'); panel.classList.remove('translate-x-full'); btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; setTimeout(function(){close.focus();},50); }
+      function closeMenu() { panel.classList.add('translate-x-full'); menu.setAttribute('aria-hidden','true'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; setTimeout(function(){ menu.classList.add('opacity-0','pointer-events-none'); },300); btn.focus(); }
+      btn.addEventListener('click', openMenu);
+      close.addEventListener('click', closeMenu);
+      backdrop.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', function(e){ if(e.key==='Escape' && btn.getAttribute('aria-expanded')==='true') closeMenu(); });
+    })();
+  </script>
+
+  <!-- Hero -->
+  <section class="bg-deep-navy text-white py-14 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 md:px-10">
+      <div class="max-w-3xl">
+        <span class="inline-block bg-accent-lavender/20 text-accent-lavender text-sm font-semibold px-4 py-1.5 rounded-full mb-6 tracking-wide uppercase">Our Services</span>
+        <h1 class="font-display font-extrabold leading-tight mb-6">
+          Accounting &amp; Bookkeeping<br/>Services That Deliver
+        </h1>
+        <p class="text-gray-300 text-lg md:text-xl leading-relaxed max-w-2xl">
+          From day-to-day bookkeeping to year-end accounts and VAT compliance, we provide a comprehensive suite of financial services designed to keep your business accurate, compliant, and growing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Breadcrumb -->
+  <div class="bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 md:px-10 py-3 text-sm text-gray-400">
+      <a href="index.html" class="hover:text-accent-lavender transition-colors">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-deep-navy font-medium">Services</span>
+    </div>
+  </div>
+
+  <!-- Service quick nav -->
+  <div class="bg-white border-b border-gray-100 py-4 sticky top-16 z-40">
+    <div class="max-w-7xl mx-auto px-4 md:px-10">
+      <div class="flex gap-4 overflow-x-auto pb-1 scrollbar-hide text-sm font-medium">
+        <a href="#bookkeeping" class="flex-shrink-0 px-4 py-2 rounded-full bg-deep-navy text-white hover:bg-accent-lavender transition-colors cursor-pointer">Bookkeeping</a>
+        <a href="#year-end" class="flex-shrink-0 px-4 py-2 rounded-full border border-gray-200 text-gray-600 hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-pointer">Year-End Accounts</a>
+        <a href="#bank-rec" class="flex-shrink-0 px-4 py-2 rounded-full border border-gray-200 text-gray-600 hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-pointer">Bank Reconciliation</a>
+        <a href="#financial-statements" class="flex-shrink-0 px-4 py-2 rounded-full border border-gray-200 text-gray-600 hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-pointer">Financial Statements</a>
+        <a href="#vat" class="flex-shrink-0 px-4 py-2 rounded-full border border-gray-200 text-gray-600 hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-pointer">VAT Record Keeping</a>
+        <a href="#cashflow" class="flex-shrink-0 px-4 py-2 rounded-full border border-gray-200 text-gray-600 hover:border-accent-lavender hover:text-accent-lavender transition-colors cursor-pointer">Cash Flow Tracking</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <div class="max-w-7xl mx-auto px-4 md:px-10 py-14 md:py-20 space-y-16 md:space-y-24">
+
+    <!-- 1. Bookkeeping -->
+    <section id="bookkeeping" class="scroll-mt-40">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="inline-block bg-accent-lavender/10 text-accent-lavender text-xs font-bold px-3 py-1.5 rounded-full mb-5 uppercase tracking-widest">Service 01</span>
+          <h2 class="font-display text-4xl font-bold text-deep-navy mb-5">Bookkeeping</h2>
+          <p class="text-muted-steel leading-relaxed mb-4">
+            Accurate, up-to-date bookkeeping is the backbone of any well-run business. Our bookkeeping service ensures that every transaction is correctly recorded, categorised, and reconciled on a regular basis, giving you a clear and current picture of your financial position at all times.
+          </p>
+          <p class="text-muted-steel leading-relaxed mb-4">
+            We use industry-leading cloud accounting software including Xero, QuickBooks, and Sage, meaning your books are always accessible from anywhere and ready for review. Our meticulous approach eliminates errors that could lead to costly compliance issues down the line.
+          </p>
+          <p class="text-muted-steel leading-relaxed mb-8">
+            Whether you need weekly, monthly, or quarterly bookkeeping, we'll work to a schedule that suits your business. All our bookkeeping is carried out by experienced, qualified professionals who understand the nuances of UK accounting standards.
+          </p>
+          <a href="contact.html" class="inline-block bg-deep-navy text-white px-7 py-3.5 rounded font-semibold hover:opacity-90 transition-all cursor-pointer">Enquire About Bookkeeping</a>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-100 p-8 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-deep-navy mb-6">What's Included</h3>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Transaction recording and categorisation</p>
+                <p class="text-muted-steel text-xs mt-0.5">Every income and expense item recorded accurately to the correct nominal code.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Sales and purchase ledger management</p>
+                <p class="text-muted-steel text-xs mt-0.5">Full management of invoices received and issued, keeping debtors and creditors in check.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Cloud accounting software setup and management</p>
+                <p class="text-muted-steel text-xs mt-0.5">We set up and manage your Xero, QuickBooks, or Sage account on your behalf.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Regular reporting and financial summaries</p>
+                <p class="text-muted-steel text-xs mt-0.5">Monthly or quarterly summaries so you always know where your business stands financially.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">MTD-compliant record keeping</p>
+                <p class="text-muted-steel text-xs mt-0.5">All records maintained to meet Making Tax Digital compliance requirements.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-gray-100" />
+
+    <!-- 2. Year-End Accounts -->
+    <section id="year-end" class="scroll-mt-40">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="order-2 lg:order-1 bg-white rounded-xl border border-gray-100 p-8 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-deep-navy mb-6">What's Included</h3>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Preparation of statutory accounts</p>
+                <p class="text-muted-steel text-xs mt-0.5">Full preparation of balance sheet, profit &amp; loss, and supporting notes.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Corporation tax return (CT600)</p>
+                <p class="text-muted-steel text-xs mt-0.5">Preparation and submission of your annual corporation tax return to HMRC.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Companies House filing</p>
+                <p class="text-muted-steel text-xs mt-0.5">We handle the submission of your accounts to Companies House on time.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Director's review and sign-off</p>
+                <p class="text-muted-steel text-xs mt-0.5">We walk you through the completed accounts before submission to ensure accuracy.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Tax planning recommendations</p>
+                <p class="text-muted-steel text-xs mt-0.5">Proactive advice on reducing your tax liability ahead of the year-end deadline.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="order-1 lg:order-2">
+          <span class="inline-block bg-accent-lavender/10 text-accent-lavender text-xs font-bold px-3 py-1.5 rounded-full mb-5 uppercase tracking-widest">Service 02</span>
+          <h2 class="font-display text-4xl font-bold text-deep-navy mb-5">Year-End Accounts</h2>
+          <p class="text-muted-steel leading-relaxed mb-4">
+            Meeting your statutory obligations at year-end doesn't have to be stressful. Our team prepares your year-end accounts accurately and on time, ensuring full compliance with HMRC and Companies House requirements while minimising your tax exposure.
+          </p>
+          <p class="text-muted-steel leading-relaxed mb-4">
+            We start planning for your year-end well in advance, identifying any tax-saving opportunities and ensuring that your records are in order. This proactive approach means there are no last-minute surprises, and your accounts are filed well before any deadlines.
+          </p>
+          <p class="text-muted-steel leading-relaxed mb-8">
+            Our year-end service covers everything from the initial preparation of your accounts through to the final submission to HMRC and Companies House, with clear communication at every stage of the process.
+          </p>
+          <a href="contact.html" class="inline-block bg-deep-navy text-white px-7 py-3.5 rounded font-semibold hover:opacity-90 transition-all cursor-pointer">Enquire About Year-End Accounts</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-gray-100" />
+
+    <!-- 3. Bank Reconciliation -->
+    <section id="bank-rec" class="scroll-mt-40">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="inline-block bg-accent-lavender/10 text-accent-lavender text-xs font-bold px-3 py-1.5 rounded-full mb-5 uppercase tracking-widest">Service 03</span>
+          <h2 class="font-display text-4xl font-bold text-deep-navy mb-5">Bank Reconciliation</h2>
+          <p class="text-muted-steel leading-relaxed mb-4">
+            Regular bank reconciliation is one of the most important controls any business can have. By matching your accounting records to your bank statements, we ensure that every penny is accounted for and that discrepancies are identified and resolved quickly.
+          </p>
+          <p class="text-muted-steel leading-relaxed mb-4">
+            Unreconciled accounts can mask errors, fraud, or simply missed entries that accumulate into significant problems over time. Our reconciliation process gives you the confidence that your financial data is accurate and trustworthy.
+          </p>
+          <p class="text-muted-steel leading-relaxed mb-8">
+            We carry out bank reconciliations on a schedule that suits your business — weekly for high-volume businesses or monthly for smaller operations — and provide a clear reconciliation report each time.
+          </p>
+          <a href="contact.html" class="inline-block bg-deep-navy text-white px-7 py-3.5 rounded font-semibold hover:opacity-90 transition-all cursor-pointer">Enquire About Bank Reconciliation</a>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-100 p-8 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-deep-navy mb-6">What's Included</h3>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Regular bank statement matching</p>
+                <p class="text-muted-steel text-xs mt-0.5">Systematic matching of all bank transactions against your accounting records.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Discrepancy investigation and resolution</p>
+                <p class="text-muted-steel text-xs mt-0.5">Any discrepancies are identified, investigated, and corrected promptly.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Multiple account reconciliation</p>
+                <p class="text-muted-steel text-xs mt-0.5">We reconcile all your business bank accounts, credit cards, and payment platforms.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Reconciliation reports and summaries</p>
+                <p class="text-muted-steel text-xs mt-0.5">Clear documentation of each reconciliation for your records and audit trail.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Fraud detection flags</p>
+                <p class="text-muted-steel text-xs mt-0.5">Unusual transactions are flagged immediately so you can act quickly if needed.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-gray-100" />
+
+    <!-- 4. Financial Statements -->
+    <section id="financial-statements" class="scroll-mt-40">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="order-2 lg:order-1 bg-white rounded-xl border border-gray-100 p-8 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-deep-navy mb-6">What's Included</h3>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Profit &amp; Loss statements</p>
+                <p class="text-muted-steel text-xs mt-0.5">Detailed income statements showing revenue, costs, and net profit over a period.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Balance sheets</p>
+                <p class="text-muted-steel text-xs mt-0.5">Snapshot of your assets, liabilities, and equity at a specific point in time.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Cash flow statements</p>
+                <p class="text-muted-steel text-xs mt-0.5">Detailed view of cash inflows and outflows across operating, investing, and financing activities.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Management accounts</p>
+                <p class="text-muted-steel text-xs mt-0.5">Regular management reports tailored to your business KPIs and decision-making needs.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Interpretation and commentary</p>
+                <p class="text-muted-steel text-xs mt-0.5">We explain what the numbers mean for your business in plain English — no jargon.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="order-1 lg:order-2">
+          <span class="inline-block bg-accent-lavender/10 text-accent-lavender text-xs font-bold px-3 py-1.5 rounded-full mb-5 uppercase tracking-widest">Service 04</span>
+          <h2 class="font-display text-4xl font-bold text-deep-navy mb-5">Financial Statements</h2>
+          <p class="text-muted-steel leading-relaxed mb-4">
+            Clear, accurate financial statements are essential for understanding your business performance, securing finance, and making strategic decisions. We prepare comprehensive financial statements that go beyond the numbers to provide genuine insight into your business.
+          </p>
+          <p class="text-muted-steel leading-relaxed mb-4">
+            Our financial statements are prepared in accordance with UK GAAP and applicable financial reporting standards, ensuring they meet the requirements of HMRC, Companies House, lenders, and investors. We also offer management accounts to give you regular in-year insight.
+          </p>
+          <p class="text-muted-steel leading-relaxed mb-8">
+            We don't just hand you a set of numbers — we take the time to walk you through your statements, explaining the key trends and what they mean for the future direction of your business.
+          </p>
+          <a href="contact.html" class="inline-block bg-deep-navy text-white px-7 py-3.5 rounded font-semibold hover:opacity-90 transition-all cursor-pointer">Enquire About Financial Statements</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-gray-100" />
+
+    <!-- 5. VAT Record Keeping -->
+    <section id="vat" class="scroll-mt-40">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="inline-block bg-accent-lavender/10 text-accent-lavender text-xs font-bold px-3 py-1.5 rounded-full mb-5 uppercase tracking-widest">Service 05</span>
+          <h2 class="font-display text-4xl font-bold text-deep-navy mb-5">VAT Record Keeping</h2>
+          <p class="text-muted-steel leading-relaxed mb-4">
+            VAT compliance is a critical obligation for registered businesses, and the penalties for errors or late submission can be substantial. Our VAT record keeping service ensures that your VAT records are maintained accurately and that your returns are submitted on time, every time.
+          </p>
+          <p class="text-muted-steel leading-relaxed mb-4">
+            We keep your VAT records fully compliant with Making Tax Digital (MTD) requirements, using approved digital software to maintain a complete audit trail of all VAT transactions. Whether you're on the standard scheme, flat rate, or cash accounting, we have you covered.
+          </p>
+          <p class="text-muted-steel leading-relaxed mb-8">
+            Our team also provides guidance on VAT registration, scheme selection, and reclaim opportunities to ensure you're managing your VAT position as efficiently as possible.
+          </p>
+          <a href="contact.html" class="inline-block bg-deep-navy text-white px-7 py-3.5 rounded font-semibold hover:opacity-90 transition-all cursor-pointer">Enquire About VAT Services</a>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-100 p-8 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-deep-navy mb-6">What's Included</h3>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">MTD-compliant VAT records</p>
+                <p class="text-muted-steel text-xs mt-0.5">Digital VAT records maintained in full compliance with Making Tax Digital requirements.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Quarterly VAT return preparation and submission</p>
+                <p class="text-muted-steel text-xs mt-0.5">We prepare and file your VAT returns accurately and on time every quarter.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">VAT scheme advice and registration support</p>
+                <p class="text-muted-steel text-xs mt-0.5">Guidance on which VAT scheme is most beneficial for your business model.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Input and output VAT reconciliation</p>
+                <p class="text-muted-steel text-xs mt-0.5">Full reconciliation of VAT charged and VAT reclaimed to ensure accuracy.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">HMRC correspondence handling</p>
+                <p class="text-muted-steel text-xs mt-0.5">We liaise with HMRC on your behalf for any VAT queries or investigations.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-gray-100" />
+
+    <!-- 6. Cash Flow Tracking -->
+    <section id="cashflow" class="scroll-mt-40">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="order-2 lg:order-1 bg-white rounded-xl border border-gray-100 p-8 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-deep-navy mb-6">What's Included</h3>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Monthly cash flow reports</p>
+                <p class="text-muted-steel text-xs mt-0.5">Clear monthly statements showing all cash movements into and out of your business.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">12-month cash flow forecasting</p>
+                <p class="text-muted-steel text-xs mt-0.5">Forward-looking projections to help you plan ahead and avoid cash shortfalls.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Debtor and creditor analysis</p>
+                <p class="text-muted-steel text-xs mt-0.5">Track what you're owed and what you owe to optimise your payment cycles.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Seasonal and trend analysis</p>
+                <p class="text-muted-steel text-xs mt-0.5">Identify patterns in your cash flow to better prepare for busy and quiet periods.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-accent-lavender/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <svg class="w-3 h-3 text-accent-lavender" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-deep-navy text-sm">Strategic cash flow advice</p>
+                <p class="text-muted-steel text-xs mt-0.5">Proactive recommendations to improve your cash position and fund future growth.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="order-1 lg:order-2">
+          <span class="inline-block bg-accent-lavender/10 text-accent-lavender text-xs font-bold px-3 py-1.5 rounded-full mb-5 uppercase tracking-widest">Service 06</span>
+          <h2 class="font-display text-4xl font-bold text-deep-navy mb-5">Cash Flow Tracking</h2>
+          <p class="text-muted-steel leading-relaxed mb-4">
+            Cash flow is the lifeblood of any business, and many otherwise profitable businesses run into serious difficulty simply because they run out of cash at the wrong moment. Our cash flow tracking service gives you real-time visibility into your cash position and helps you plan ahead.
+          </p>
+          <p class="text-muted-steel leading-relaxed mb-4">
+            We produce regular cash flow reports and rolling forecasts that allow you to anticipate shortfalls, plan major expenditures, and make informed decisions about investment and growth. Understanding your cash cycle is fundamental to running a sustainable, resilient business.
+          </p>
+          <p class="text-muted-steel leading-relaxed mb-8">
+            Whether you're planning to hire, invest in new equipment, or apply for finance, having accurate cash flow data will strengthen your position and give you the confidence to act decisively.
+          </p>
+          <a href="contact.html" class="inline-block bg-deep-navy text-white px-7 py-3.5 rounded font-semibold hover:opacity-90 transition-all cursor-pointer">Enquire About Cash Flow Tracking</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- CTA -->
+  <section class="py-14 md:py-20 bg-deep-navy mt-6 md:mt-10">
+    <div class="max-w-4xl mx-auto px-4 md:px-10 text-center">
+      <h2 class="font-display text-4xl font-bold text-white mb-5">Not Sure Which Service You Need?</h2>
+      <p class="text-gray-300 text-lg mb-10 leading-relaxed">
+        Book a free discovery call and we'll listen to your situation, explain your options, and recommend the best approach — with no obligation and no pressure.
+      </p>
+      <a href="contact.html" class="inline-block bg-accent-lavender text-white px-8 py-4 rounded font-semibold text-lg hover:opacity-90 transition-all cursor-pointer magnetic-btn">Book a Free Discovery Call</a>
+    </div>
+  </section>
+
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <script>
+  window.addEventListener('load', function() {
+    if (typeof gsap === 'undefined') return;
+    if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+
+    function clipReveal(el, stagger, startPos) {
+      if (!el) return;
+      var words = el.textContent.trim().split(/\s+/);
+      el.innerHTML = words.map(function(w) {
+        return '<span style="display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:0.08em"><span class="clip-word" style="display:inline-block">' + w + '</span></span>';
+      }).join(' ');
+      ScrollTrigger.create({
+        trigger: el, start: startPos || 'top 82%', once: true,
+        onEnter: function() {
+          gsap.from(el.querySelectorAll('.clip-word'), {
+            y: '115%', duration: 0.78, stagger: stagger || 0.06, ease: 'power4.out',
+          });
+        },
+      });
+    }
+
+    var dot = document.getElementById('cursor-dot');
+    var ring = document.getElementById('cursor-ring');
+    if (dot && ring && window.matchMedia('(pointer: fine)').matches) {
+      var mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+      document.addEventListener('mousemove', function(e) {
+        mouseX = e.clientX; mouseY = e.clientY;
+        gsap.set(dot, { x: mouseX, y: mouseY });
+      });
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      (function animateRing() {
+        ringX = lerp(ringX, mouseX, 0.12); ringY = lerp(ringY, mouseY, 0.12);
+        gsap.set(ring, { x: ringX, y: ringY });
+        requestAnimationFrame(animateRing);
+      })();
+      document.querySelectorAll('a, button, .tilt-card, summary').forEach(function(el) {
+        el.addEventListener('mouseenter', function() { gsap.to(ring, { width: 56, height: 56, borderColor: 'rgba(181,144,255,0.8)', duration: 0.3 }); });
+        el.addEventListener('mouseleave', function() { gsap.to(ring, { width: 38, height: 38, borderColor: 'rgba(181,144,255,0.55)', duration: 0.4 }); });
+      });
+      document.querySelectorAll('.magnetic-btn').forEach(function(el) {
+        el.addEventListener('mouseenter', function() { gsap.to(ring, { width: 72, height: 72, backgroundColor: 'rgba(181,144,255,0.12)', borderColor: '#B590FF', duration: 0.3 }); });
+        el.addEventListener('mouseleave', function() { gsap.to(ring, { width: 38, height: 38, backgroundColor: 'transparent', borderColor: 'rgba(181,144,255,0.55)', duration: 0.4 }); });
+      });
+      document.addEventListener('mouseleave', function() { gsap.to([dot, ring], { opacity: 0, duration: 0.3 }); });
+      document.addEventListener('mouseenter', function() { gsap.to([dot, ring], { opacity: 1, duration: 0.3 }); });
+    }
+
+    document.querySelectorAll('.magnetic-btn').forEach(function(btn) {
+      btn.addEventListener('mousemove', function(e) {
+        var rect = this.getBoundingClientRect();
+        var dx = e.clientX - (rect.left + rect.width / 2);
+        var dy = e.clientY - (rect.top + rect.height / 2);
+        gsap.to(this, { x: dx * 0.35, y: dy * 0.35, duration: 0.35, ease: 'power2.out' });
+      });
+      btn.addEventListener('mouseleave', function() {
+        gsap.to(this, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.5)' });
+      });
+    });
+
+    document.querySelectorAll('.tilt-card').forEach(function(card) {
+      card.style.transformStyle = 'preserve-3d';
+      card.addEventListener('mousemove', function(e) {
+        var rect = this.getBoundingClientRect();
+        var x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        var y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        gsap.to(this, { rotateY: x * 12, rotateX: -y * 12, transformPerspective: 900, duration: 0.4, ease: 'power2.out', boxShadow: (-x * 10) + 'px ' + (y * 10) + 'px 30px rgba(181,144,255,0.18)' });
+      });
+      card.addEventListener('mouseleave', function() {
+        gsap.to(this, { rotateY: 0, rotateX: 0, boxShadow: 'none', duration: 0.7, ease: 'elastic.out(1, 0.5)' });
+      });
+    });
+
+    var header = document.querySelector('header');
+    if (header && typeof ScrollTrigger !== 'undefined') {
+      ScrollTrigger.create({
+        start: 'top -80px',
+        onUpdate: function(self) {
+          if (self.direction === 1) header.classList.add('nav-scrolled');
+          else if (window.scrollY < 80) header.classList.remove('nav-scrolled');
+        },
+      });
+    }
+
+    // ── PAGE-SPECIFIC ──
+    // Hero h1
+    gsap.from('.bg-deep-navy h1', { opacity: 0, y: 60, duration: 1, ease: 'power3.out', delay: 0.2 });
+
+    // Service filter pills
+    if (typeof ScrollTrigger !== 'undefined') {
+      gsap.from('.bg-white.border-b.border-gray-100.py-4 a', {
+        x: -20, opacity: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out', delay: 0.4
+      });
+    }
+
+    // Each service section
+    var serviceSections = ['#bookkeeping','#year-end','#bank-rec','#financial-statements','#vat','#cashflow'];
+    serviceSections.forEach(function(id) {
+      var section = document.querySelector(id);
+      if (!section) return;
+      var h2 = section.querySelector('h2');
+      clipReveal(h2);
+      var grid = section.querySelector('.grid');
+      if (!grid) return;
+      var cols = grid.querySelectorAll(':scope > div');
+      if (cols.length >= 2) {
+        gsap.from(cols[0], { x: -60, opacity: 0, duration: 0.9, ease: 'power2.out', scrollTrigger: { trigger: cols[0], start: 'top 80%', once: true } });
+        gsap.from(cols[1], { x: 60, opacity: 0, duration: 0.9, ease: 'power2.out', scrollTrigger: { trigger: cols[1], start: 'top 80%', once: true } });
+      }
+      var listItems = section.querySelectorAll('ul li');
+      if (listItems.length) {
+        gsap.from(listItems, { x: -20, opacity: 0, duration: 0.5, stagger: 0.07, ease: 'power2.out', scrollTrigger: { trigger: listItems[0], start: 'top 85%', once: true } });
+      }
+    });
+
+    // CTA clipReveal
+    var ctaH2 = document.querySelector('.py-20.bg-deep-navy h2');
+    clipReveal(ctaH2);
+  });
+  </script>
+
+  <!-- Footer -->
+  <footer class="bg-gray-50 border-t border-gray-200 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 md:px-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+      <div>
+        <p class="text-xl font-black text-deep-navy mb-4 font-display">ALLIANCE STREET</p>
+        <p class="text-gray-500 text-sm leading-relaxed">Professional accounting and bookkeeping services for businesses across the UK.</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-deep-navy mb-4">Services</h4>
+        <ul class="space-y-2 text-sm text-gray-500">
+          <li><a href="services.html" class="hover:text-accent-lavender transition-colors">Bookkeeping</a></li>
+          <li><a href="services.html" class="hover:text-accent-lavender transition-colors">Year-End Accounts</a></li>
+          <li><a href="services.html" class="hover:text-accent-lavender transition-colors">Bank Reconciliation</a></li>
+          <li><a href="services.html" class="hover:text-accent-lavender transition-colors">Financial Statements</a></li>
+          <li><a href="services.html" class="hover:text-accent-lavender transition-colors">VAT Record Keeping</a></li>
+          <li><a href="services.html" class="hover:text-accent-lavender transition-colors">Cash Flow Tracking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-deep-navy mb-4">Company</h4>
+        <ul class="space-y-2 text-sm text-gray-500">
+          <li><a href="about.html" class="hover:text-accent-lavender transition-colors">About Us</a></li>
+          <li><a href="who-we-support.html" class="hover:text-accent-lavender transition-colors">Who We Support</a></li>
+          <li><a href="switch-accountant.html" class="hover:text-accent-lavender transition-colors">Switch Accountant</a></li>
+          <li><a href="resources.html" class="hover:text-accent-lavender transition-colors">Resources</a></li>
+          <li><a href="contact.html" class="hover:text-accent-lavender transition-colors">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-deep-navy mb-4">Contact</h4>
+        <ul class="space-y-2 text-sm text-gray-500">
+          <li>&#128222; <a href="tel:+440000000000" class="hover:text-accent-lavender">0000000000</a></li>
+          <li>&#9993; <a href="mailto:info@alliancestreet.com" class="hover:text-accent-lavender">info@alliancestreet.com</a></li>
+          <li>&#128336; Mon–Fri: 9am–5:30pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 md:px-10 pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-3 text-sm text-gray-400">
+      <p>&#169; Alliance Street 2024. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-deep-navy transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-deep-navy transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
