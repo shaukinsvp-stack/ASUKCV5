@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALLIANCE STREET – Accounting &amp; Bookkeeping for Early Years Settings</title>
+  <meta name="description" content="Specialist accounting and bookkeeping services designed for childcare providers and nurseries. Keep your records accurate, your accounts compliant, and your finances clear with Alliance Street." />
+  <meta name="keywords" content="nursery bookkeeping, childcare accounting, early years accounts, nursery year-end accounts, bank reconciliation, financial statements childcare, bookkeeping for nurseries" />
+  <link rel="canonical" href="https://accountsnavigator.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Alliance Street" />
+  <meta property="og:title" content="ALLIANCE STREET – Accounting &amp; Bookkeeping for Early Years" />
+  <meta property="og:description" content="Specialist accounting and bookkeeping for childcare providers and nurseries. Accurate records, year-end accounts, and clear financial statements." />
+  <meta property="og:url" content="https://accountsnavigator.com/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ALLIANCE STREET – Accounting &amp; Bookkeeping for Early Years" />
+  <meta name="twitter:description" content="Specialist accounting and bookkeeping for childcare providers. Accurate records and clear financial statements." />
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Fonts (deduplicated) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "outline-variant": "#c4c6cf",
+            "secondary": "#4d6079",
+            "primary": "#000716",
+            "surface-container-high": "#e9e8e7",
+            "tertiary-container": "#2a0063",
+            "surface": "#faf9f8",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1a1c1c",
+            "background": "#faf9f8",
+            "surface-bright": "#faf9f8",
+            "surface-variant": "#e3e2e1",
+            "on-primary-fixed-variant": "#2f4869",
+            "on-tertiary-fixed-variant": "#552f99",
+            "tertiary-fixed": "#ebddff",
+            "on-primary": "#ffffff",
+            "surface-tint": "#476082",
+            "on-surface-variant": "#43474e",
+            "on-background": "#1a1c1c",
+            "primary-fixed-dim": "#afc8ef",
+            "inverse-on-surface": "#f1f0ef",
+            "on-secondary-container": "#51647d",
+            "on-error": "#ffffff",
+            "outline": "#74777e",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e3e2e1",
+            "muted-steel": "#5D708A",
+            "error": "#ba1a1a",
+            "primary-container": "#01203f",
+            "surface-container-low": "#f4f3f2",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "deep-navy": "#01203F",
+            "primary-fixed": "#d3e3ff",
+            "on-primary-container": "#7089ad",
+            "secondary-fixed-dim": "#b4c8e5",
+            "on-secondary-fixed": "#071c33",
+            "accent-lavender": "#B590FF",
+            "inverse-primary": "#afc8ef",
+            "secondary-fixed": "#d2e4ff",
+            "surface-cream": "#F4F3EF",
+            "on-secondary-fixed-variant": "#354860",
+            "tertiary-fixed-dim": "#d3bbff",
+            "surface-container": "#eeeeed",
+            "tertiary": "#0c0026",
+            "on-tertiary-container": "#9773df",
+            "on-error-container": "#93000a",
+            "inverse-surface": "#2f3130",
+            "on-primary-fixed": "#001c39",
+            "surface-dim": "#dadad9",
+            "on-tertiary-fixed": "#250059",
+            "secondary-container": "#cde1ff"
+          },
+          borderRadius: {
+            DEFAULT: "0.125rem",
+            lg: "0.25rem",
+            xl: "0.5rem",
+            full: "9999px"
+          },
+          spacing: {
+            gutter: "24px",
+            "container-max": "1200px",
+            "margin-mobile": "16px",
+            base: "8px",
+            "margin-desktop": "40px"
+          },
+          fontFamily: {
+            "body-lg":             ["Hanken Grotesk", "sans-serif"],
+            "headline-lg":         ["Montserrat", "sans-serif"],
+            "display-lg":          ["Montserrat", "sans-serif"],
+            "headline-sm":         ["Montserrat", "sans-serif"],
+            "headline-md":         ["Montserrat", "sans-serif"],
+            "body-md":             ["Hanken Grotesk", "sans-serif"],
+            "label-md":            ["Hanken Grotesk", "sans-serif"],
+            "headline-lg-mobile":  ["Montserrat", "sans-serif"]
+          },
+          fontSize: {
+            "body-lg":            ["18px", { lineHeight: "28px", fontWeight: "400" }],
+            "headline-lg":        ["32px", { lineHeight: "40px", fontWeight: "600" }],
+            "display-lg":         ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-sm":        ["20px", { lineHeight: "28px", fontWeight: "600" }],
+            "headline-md":        ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "body-md":            ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "label-md":           ["14px", { lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "600" }],
+            "headline-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .bg-pattern-dots {
+      background-image: radial-gradient(circle, #e3e2e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    /* Accessible focus ring using accent colour */
+    :focus-visible {
+      outline: 2px solid #B590FF;
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    /* Skip-to-content link */
+    .skip-link {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      transform: translateY(-200%);
+      transition: transform 0.2s ease;
+      z-index: 9999;
+    }
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+    /* Hide scrollbar on carousel while keeping scroll behaviour */
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    /* Honour user motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <!-- Structured data: AccountingService -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AccountingService",
+    "name": "Alliance Street",
+    "description": "Specialist accounting and bookkeeping for early years childcare settings across the UK",
+    "telephone": "+440000000000",
+    "email": "info@alliancestreet.com",
+    "url": "https://alliancestreet.com",
+    "foundingDate": "2003",
+    "areaServed": { "@type": "Country", "name": "United Kingdom" },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Accounting & Bookkeeping for Childcare",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bookkeeping" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Year-End Accounts" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bank Reconciliation" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Financial Statements" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "VAT Record Keeping" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cash Flow Tracking" } }
+      ]
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "30"
+    }
+  }
+  </script>
+</head>
+
+<body class="bg-surface text-on-surface font-body-md antialiased">
+
+  <!-- Skip to main content (keyboard / screen-reader) -->
+  <a class="skip-link bg-deep-navy text-white px-4 py-2 rounded font-label-md" href="#main-content">
+    Skip to main content
+  </a>
+
+  <!-- ── Top Utility Bar ──────────────────────────────────────── -->
+  <div class="bg-surface-container-low py-2 border-b border-surface-variant hidden md:block" role="complementary" aria-label="Contact bar">
+    <div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center">
+      <div class="flex items-center space-x-6">
+        <a class="flex items-center space-x-2 text-label-md font-label-md text-secondary hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="tel:+440000000000" aria-label="Call us on 0000 000 000">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+          <span>0000000000</span>
+        </a>
+        <a class="flex items-center space-x-2 text-label-md font-label-md text-secondary hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="mailto:info@alliancestreet.com" aria-label="Email info@alliancestreet.com">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+          <span>info@alliancestreet.com</span>
+        </a>
+      </div>
+      <p class="text-label-md font-label-md text-muted-steel italic">Helping Business Thrive Since 2003</p>
+    </div>
+  </div>
+
+  <!-- ── Header / Nav ────────────────────────────────────────── -->
+  <header class="bg-surface border-b border-surface-variant sticky top-0 z-50" role="banner">
+    <div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+      <a class="font-headline-sm text-headline-sm font-extrabold text-primary tracking-tight cursor-pointer" href="/" aria-label="Alliance Street – home">
+        ALLIANCE STREET
+      </a>
+
+      <nav class="hidden lg:flex items-center space-x-8" aria-label="Primary navigation">
+        <a class="font-label-md text-label-md text-primary font-bold border-b-2 border-primary pb-1 hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="#" aria-current="page">Who We Support</a>
+        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="#">Services</a>
+        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="#">Switch Accountant</a>
+        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="#">Resources</a>
+        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="#">About Us</a>
+        <a class="font-label-md text-label-md text-secondary font-medium hover:text-accent-lavender transition-colors duration-200 cursor-pointer" href="#">Contact</a>
+      </nav>
+
+      <div class="flex items-center space-x-4">
+        <a href="#" class="bg-deep-navy text-white px-6 py-2.5 rounded font-label-md text-label-md hover:bg-opacity-90 active:scale-95 transition-all cursor-pointer">
+          Book a Discovery Call
+        </a>
+        <button
+          id="menu-button"
+          type="button"
+          class="lg:hidden p-2 rounded hover:bg-surface-container-low transition-colors cursor-pointer"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Mobile Menu Overlay ────────────────────────────────── -->
+  <div
+    id="mobile-menu"
+    class="fixed inset-0 z-[100] opacity-0 pointer-events-none transition-opacity duration-300"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Navigation menu"
+    aria-hidden="true"
+  >
+    <!-- Backdrop -->
+    <div id="menu-backdrop" class="absolute inset-0 bg-primary/60 backdrop-blur-sm"></div>
+    <!-- Panel -->
+    <div id="menu-panel" class="absolute right-0 top-0 bottom-0 w-4/5 max-w-sm bg-surface shadow-2xl flex flex-col translate-x-full transition-transform duration-300 ease-in-out">
+      <div class="flex justify-between items-center px-6 py-5 border-b border-surface-variant">
+        <span class="font-headline-sm text-headline-sm font-extrabold text-primary">Menu</span>
+        <button
+          id="menu-close"
+          type="button"
+          class="p-2 rounded hover:bg-surface-container-low transition-colors cursor-pointer"
+          aria-label="Close navigation menu"
+        >
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav class="flex-1 overflow-y-auto px-4 py-6 space-y-1" aria-label="Mobile navigation">
+        <a href="#" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-primary font-bold bg-surface-container-low rounded transition-colors cursor-pointer">
+          Who We Support
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="#" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
+          Services
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="#" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
+          Switch Accountant
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="#" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
+          Resources
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="#" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
+          About Us
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="#" class="flex items-center justify-between py-3 px-4 font-label-md text-label-md text-secondary hover:text-primary hover:bg-surface-container-low rounded transition-colors cursor-pointer">
+          Contact
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+        </a>
+      </nav>
+      <div class="px-6 py-6 border-t border-surface-variant space-y-3">
+        <div class="flex items-center space-x-2 text-secondary font-body-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+          <a href="tel:+440000000000" class="hover:text-accent-lavender transition-colors cursor-pointer">0000000000</a>
+        </div>
+        <a href="#" class="block w-full bg-deep-navy text-white px-6 py-3 rounded font-label-md text-label-md text-center hover:bg-opacity-90 transition-all cursor-pointer">
+          Book a Discovery Call
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main Content ───────────────────────────────────────── -->
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden pt-16 pb-24 md:pt-24 md:pb-32 bg-surface" aria-labelledby="hero-heading">
+      <div class="max-w-container-max mx-auto px-margin-desktop grid md:grid-cols-2 gap-12 items-center relative z-10">
+        <div class="space-y-8 max-w-xl">
+          <h1 id="hero-heading" class="font-display-lg text-display-lg md:text-[56px] leading-[1.1] text-primary">
+            Specialist Accounting &amp; Bookkeeping for Early Years Settings
+          </h1>
+          <p class="font-body-lg text-body-lg text-secondary">
+            Accurate books, clear accounts, and organised financial records — built specifically for childcare providers and nurseries across the UK.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#" class="bg-deep-navy text-white px-8 py-4 rounded font-label-md text-label-md hover:bg-opacity-90 transition-all flex items-center justify-center cursor-pointer">
+              Get started
+            </a>
+            <a href="#" class="border border-muted-steel text-primary px-8 py-4 rounded font-label-md text-label-md hover:bg-surface-container-low transition-all flex items-center justify-center group cursor-pointer">
+              Learn more
+              <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="relative" aria-hidden="true">
+          <div class="relative grid grid-cols-2 gap-4">
+            <div class="aspect-[0.8] rounded-t-full bg-accent-lavender overflow-hidden opacity-20 absolute -top-12 -right-8 w-64 h-64 blur-3xl -z-10"></div>
+            <div class="col-span-1 space-y-4 pt-12">
+              <div class="w-full h-64 bg-deep-navy rounded-full"></div>
+              <div class="aspect-[0.8] rounded-b-full overflow-hidden border border-surface-variant">
+                <img
+                  class="w-full h-full object-cover"
+                  src="an-images/hero1.jpg"
+                  alt="Professional accounting team collaborating in a bright modern office"
+                  fetchpriority="high"
+                  width="400" height="500"
+                />
+              </div>
+            </div>
+            <div class="col-span-1 space-y-4">
+              <div class="aspect-[0.8] rounded-t-full overflow-hidden shadow-lg border border-surface-variant">
+                <img
+                  class="w-full h-full object-cover"
+                  src="an-images/hero2.jpg"
+                  alt="Educator working with children in a well-equipped modern nursery"
+                  fetchpriority="high"
+                  width="400" height="500"
+                />
+              </div>
+              <div class="w-24 h-24 bg-accent-lavender rounded-full opacity-60 ml-auto"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute top-0 right-0 w-1/3 h-full bg-surface-container-low -skew-x-12 translate-x-1/2 -z-0" aria-hidden="true"></div>
+    </section>
+
+    <!-- Why Nurseries -->
+    <section class="py-24 bg-surface-container-low" aria-labelledby="why-heading">
+      <div class="max-w-container-max mx-auto px-margin-desktop flex flex-col lg:flex-row items-center gap-16">
+        <div class="lg:w-1/2 relative">
+          <div class="absolute -top-10 -left-10 w-full h-full bg-deep-navy rounded-t-full -z-0 transform translate-x-4 translate-y-4" aria-hidden="true"></div>
+          <div class="relative z-10 rounded-t-full overflow-hidden border-8 border-white shadow-xl">
+            <img
+              class="w-full aspect-[0.8] object-cover"
+              src="an-images/why.jpg"
+              alt="Nursery owner in consultation with a specialist accountant"
+              loading="lazy"
+              width="600" height="750"
+            />
+          </div>
+          <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-accent-lavender opacity-40 rounded-full blur-xl" aria-hidden="true"></div>
+        </div>
+
+        <div class="lg:w-1/2 space-y-8">
+          <h2 id="why-heading" class="font-headline-lg text-headline-lg text-primary">
+            Why Nurseries &amp; Day Care Providers Need Proper Accounting &amp; Bookkeeping
+          </h2>
+          <p class="font-body-lg text-body-lg text-secondary leading-relaxed">
+            Childcare businesses have unique financial records to maintain — from funding receipts and fee income to supplier invoices and staff costs. Without accurate, up-to-date bookkeeping, it's easy to lose sight of where your money is going. Our dedicated accounting and bookkeeping service keeps your records clean, your year-end accounts ready, and your finances under control — so you can focus on running your nursery.
+          </p>
+          <a href="#" class="inline-block border-2 border-deep-navy text-deep-navy px-8 py-4 rounded font-label-md text-label-md hover:bg-deep-navy hover:text-white transition-all cursor-pointer">
+            Speak with an Expert
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-24 bg-surface" aria-labelledby="services-heading">
+      <div class="max-w-container-max mx-auto px-margin-desktop">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+          <div class="space-y-4">
+            <p class="text-accent-lavender font-label-md tracking-widest uppercase" aria-hidden="true">What We Do</p>
+            <h2 id="services-heading" class="font-display-lg text-headline-lg md:text-[40px] text-primary">Accounting &amp; Bookkeeping Services</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+          <a class="group p-8 bg-white border border-surface-cream rounded transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer" href="#">
+            <div class="w-12 h-12 bg-accent-lavender bg-opacity-10 rounded-lg flex items-center justify-center mb-6 text-accent-lavender group-hover:bg-opacity-20 transition-all" aria-hidden="true">
+              <span class="material-symbols-outlined">menu_book</span>
+            </div>
+            <h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex justify-between items-center">
+              Bookkeeping
+              <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">north_east</span>
+            </h3>
+            <p class="text-secondary font-body-md">
+              Accurate, up-to-date bookkeeping maintained throughout the year — giving you clear, organised records at all times.
+            </p>
+          </a>
+
+          <a class="group p-8 bg-white border border-surface-cream rounded transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer" href="#">
+            <div class="w-12 h-12 bg-accent-lavender bg-opacity-10 rounded-lg flex items-center justify-center mb-6 text-accent-lavender group-hover:bg-opacity-20 transition-all" aria-hidden="true">
+              <span class="material-symbols-outlined">analytics</span>
+            </div>
+            <h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex justify-between items-center">
+              Year-End Accounts
+              <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">north_east</span>
+            </h3>
+            <p class="text-secondary font-body-md">
+              Final accounts prepared, reviewed and ready to file — delivered on time and fully compliant for your nursery.
+            </p>
+          </a>
+
+          <a class="group p-8 bg-white border border-surface-cream rounded transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer" href="#">
+            <div class="w-12 h-12 bg-accent-lavender bg-opacity-10 rounded-lg flex items-center justify-center mb-6 text-accent-lavender group-hover:bg-opacity-20 transition-all" aria-hidden="true">
+              <span class="material-symbols-outlined">account_balance</span>
+            </div>
+            <h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex justify-between items-center">
+              Bank Reconciliation
+              <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">north_east</span>
+            </h3>
+            <p class="text-secondary font-body-md">
+              Your bookkeeping records matched precisely against bank statements — catching errors early and keeping balances correct.
+            </p>
+          </a>
+
+          <a class="group p-8 bg-white border border-surface-cream rounded transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer" href="#">
+            <div class="w-12 h-12 bg-accent-lavender bg-opacity-10 rounded-lg flex items-center justify-center mb-6 text-accent-lavender group-hover:bg-opacity-20 transition-all" aria-hidden="true">
+              <span class="material-symbols-outlined">description</span>
+            </div>
+            <h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex justify-between items-center">
+              Financial Statements
+              <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">north_east</span>
+            </h3>
+            <p class="text-secondary font-body-md">
+              Profit &amp; loss accounts and balance sheets prepared accurately — giving you a true picture of your nursery's finances.
+            </p>
+          </a>
+
+          <a class="group p-8 bg-white border border-surface-cream rounded transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer" href="#">
+            <div class="w-12 h-12 bg-accent-lavender bg-opacity-10 rounded-lg flex items-center justify-center mb-6 text-accent-lavender group-hover:bg-opacity-20 transition-all" aria-hidden="true">
+              <span class="material-symbols-outlined">receipt_long</span>
+            </div>
+            <h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex justify-between items-center">
+              VAT Record Keeping
+              <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">north_east</span>
+            </h3>
+            <p class="text-secondary font-body-md">
+              VAT-ready bookkeeping records maintained throughout the year so returns can be filed accurately and without stress.
+            </p>
+          </a>
+
+          <a class="group p-8 bg-white border border-surface-cream rounded transition-all hover:shadow-xl hover:-translate-y-1 block cursor-pointer" href="#">
+            <div class="w-12 h-12 bg-accent-lavender bg-opacity-10 rounded-lg flex items-center justify-center mb-6 text-accent-lavender group-hover:bg-opacity-20 transition-all" aria-hidden="true">
+              <span class="material-symbols-outlined">trending_up</span>
+            </div>
+            <h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex justify-between items-center">
+              Cash Flow Tracking
+              <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">north_east</span>
+            </h3>
+            <p class="text-secondary font-body-md">
+              Income and expenditure tracked and reported regularly so you always know your cash position and can plan ahead confidently.
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="bg-deep-navy text-white py-24 overflow-hidden relative" aria-labelledby="testimonial-label">
+      <div class="absolute -top-24 -right-24 w-96 h-96 border-[40px] border-white/5 rounded-full" aria-hidden="true"></div>
+      <div class="max-w-container-max mx-auto px-margin-desktop grid lg:grid-cols-2 gap-16 items-center relative z-10">
+        <div class="space-y-10">
+          <p id="testimonial-label" class="flex items-center space-x-2 text-accent-lavender font-label-md uppercase tracking-wider">
+            <span class="w-12 h-[1px] bg-accent-lavender" aria-hidden="true"></span>
+            Customer testimonials
+          </p>
+          <figure>
+            <blockquote class="text-[32px] md:text-[40px] font-headline-lg leading-tight italic">
+              "I have to say these guys provide first class service. They are incredibly responsive and helpful and go above and beyond every single time. I have used other accounting services in the past and honestly they pale in comparison."
+            </blockquote>
+            <figcaption class="flex items-center space-x-4 mt-8">
+              <div class="w-14 h-14 bg-accent-lavender rounded-full flex items-center justify-center text-deep-navy font-bold text-xl" aria-hidden="true">E</div>
+              <div>
+                <p class="font-bold text-lg">Ewelina</p>
+                <p class="text-on-primary-container text-label-md">Director</p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="bg-white/5 backdrop-blur-md p-12 rounded-xl border border-white/10 text-center lg:text-left">
+          <div class="flex flex-col items-center lg:items-start">
+            <div class="flex items-center space-x-2 mb-2">
+              <span class="text-[80px] font-extrabold leading-none" aria-label="Rated 5.0 out of 5">5.0</span>
+              <span class="material-symbols-outlined text-[48px] text-accent-lavender" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+            </div>
+            <p class="text-on-primary-container font-label-md uppercase tracking-widest mb-8">From 30 Client reviews</p>
+            <a class="inline-block border border-white/20 px-10 py-4 rounded font-label-md text-label-md hover:bg-white hover:text-deep-navy transition-all cursor-pointer" href="#">
+              See all reviews
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="py-24 bg-surface" aria-labelledby="resources-heading">
+      <div class="max-w-container-max mx-auto px-margin-desktop">
+        <div class="flex justify-between items-end mb-12">
+          <h2 id="resources-heading" class="font-headline-lg text-headline-lg text-primary">Insightful Resources</h2>
+          <div class="flex space-x-2" role="group" aria-label="Browse resources">
+            <button
+              id="carousel-prev"
+              type="button"
+              class="w-12 h-12 rounded-full border border-surface-variant flex items-center justify-center text-secondary hover:bg-white transition-all cursor-pointer"
+              aria-label="Show previous resources"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+            </button>
+            <button
+              id="carousel-next"
+              type="button"
+              class="w-12 h-12 rounded-full border border-surface-variant flex items-center justify-center text-secondary hover:bg-white transition-all cursor-pointer"
+              aria-label="Show next resources"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- On mobile: horizontal scroll. On md+: 3-column grid. -->
+        <div
+          id="resources-grid"
+          class="flex md:grid md:grid-cols-3 gap-gutter overflow-x-auto md:overflow-visible scrollbar-hide snap-x snap-mandatory md:snap-none pb-4 md:pb-0"
+        >
+          <article class="group min-w-[300px] md:min-w-0 snap-start flex-shrink-0 md:flex-shrink">
+            <div class="aspect-[1.5] overflow-hidden rounded-xl mb-6">
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                src="an-images/res1.jpg"
+                alt="Financial professional working on specialist childcare accounting software"
+                loading="lazy"
+                width="600" height="400"
+              />
+            </div>
+            <span class="inline-block bg-surface-cream text-deep-navy px-3 py-1 rounded text-label-md font-label-md mb-4">Compliance</span>
+            <h3 class="font-headline-sm text-headline-sm text-primary mb-4 group-hover:text-accent-lavender transition-colors">
+              <a href="#" class="cursor-pointer">Should Day Nurseries Register for VAT?</a>
+            </h3>
+            <p class="text-secondary line-clamp-2">
+              A practical guide to VAT for day nurseries, explaining when registration applies, how exemptions work and the benefits of being registered.
+            </p>
+          </article>
+
+          <article class="group min-w-[300px] md:min-w-0 snap-start flex-shrink-0 md:flex-shrink">
+            <div class="aspect-[1.5] overflow-hidden rounded-xl mb-6">
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                src="an-images/res2.jpg"
+                alt="Accountant presenting financial data to a childcare business owner"
+                loading="lazy"
+                width="600" height="400"
+              />
+            </div>
+            <span class="inline-block bg-surface-cream text-deep-navy px-3 py-1 rounded text-label-md font-label-md mb-4">Childminders</span>
+            <h3 class="font-headline-sm text-headline-sm text-primary mb-4 group-hover:text-accent-lavender transition-colors">
+              <a href="#" class="cursor-pointer">Making Tax Digital for Childminders (MTD ITSA)</a>
+            </h3>
+            <p class="text-secondary line-clamp-2">
+              A clear guide to Making Tax Digital for Income Tax, explaining thresholds, deadlines and what childminders need to do to prepare.
+            </p>
+          </article>
+
+          <article class="group min-w-[300px] md:min-w-0 snap-start flex-shrink-0 md:flex-shrink">
+            <div class="aspect-[1.5] overflow-hidden rounded-xl mb-6">
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                src="an-images/res3.jpg"
+                alt="Financial charts on a tablet used for tracking nursery business performance"
+                loading="lazy"
+                width="600" height="400"
+              />
+            </div>
+            <span class="inline-block bg-surface-cream text-deep-navy px-3 py-1 rounded text-label-md font-label-md mb-4">Bookkeeping</span>
+            <h3 class="font-headline-sm text-headline-sm text-primary mb-4 group-hover:text-accent-lavender transition-colors">
+              <a href="#" class="cursor-pointer">Improving Profitability in Your Nursery</a>
+            </h3>
+            <p class="text-secondary line-clamp-2">
+              A detailed guide to improving nursery profitability, covering costs, pricing, occupancy and financial management strategies.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 bg-accent-lavender text-deep-navy" aria-labelledby="cta-heading">
+      <div class="max-w-container-max mx-auto px-margin-desktop text-center space-y-8">
+        <h2 id="cta-heading" class="font-display-lg text-display-lg leading-tight">Ready to get your books in order?</h2>
+        <p class="font-body-lg text-body-lg max-w-2xl mx-auto opacity-80">
+          Book a discovery call to discuss your nursery's accounting and bookkeeping needs — and find out how we can keep your records accurate, organised, and stress-free.
+        </p>
+        <a href="#" class="inline-block bg-deep-navy text-white px-12 py-5 rounded-lg font-headline-sm text-headline-sm hover:scale-105 transition-all shadow-xl cursor-pointer">
+          Book a Discovery Call
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer class="bg-surface-container-low border-t border-surface-variant pt-20 pb-12" role="contentinfo">
+    <div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+
+      <!-- Brand -->
+      <div class="space-y-6">
+        <a class="font-headline-sm text-headline-sm font-bold text-deep-navy cursor-pointer" href="/" aria-label="Alliance Street – home">
+          ALLIANCE STREET
+        </a>
+        <p class="text-muted-steel font-body-md pr-4">
+          Specialist accounting and bookkeeping services tailored specifically for nurseries and early years childcare providers.
+        </p>
+        <div class="flex space-x-3" aria-label="Social media">
+          <!-- LinkedIn -->
+          <a class="w-10 h-10 rounded bg-white border border-surface-cream flex items-center justify-center text-deep-navy hover:text-accent-lavender hover:border-accent-lavender transition-all cursor-pointer" href="#" aria-label="LinkedIn" rel="noopener noreferrer" target="_blank">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.94 5a2 2 0 1 1-4-.002A2 2 0 0 1 6.94 5zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/>
+            </svg>
+          </a>
+          <!-- Facebook -->
+          <a class="w-10 h-10 rounded bg-white border border-surface-cream flex items-center justify-center text-deep-navy hover:text-accent-lavender hover:border-accent-lavender transition-all cursor-pointer" href="#" aria-label="Facebook" rel="noopener noreferrer" target="_blank">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <!-- X / Twitter -->
+          <a class="w-10 h-10 rounded bg-white border border-surface-cream flex items-center justify-center text-deep-navy hover:text-accent-lavender hover:border-accent-lavender transition-all cursor-pointer" href="#" aria-label="X (Twitter)" rel="noopener noreferrer" target="_blank">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
+            </svg>
+          </a>
+          <!-- Instagram -->
+          <a class="w-10 h-10 rounded bg-white border border-surface-cream flex items-center justify-center text-deep-navy hover:text-accent-lavender hover:border-accent-lavender transition-all cursor-pointer" href="#" aria-label="Instagram" rel="noopener noreferrer" target="_blank">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="font-headline-sm text-headline-sm text-deep-navy mb-8">Quick Links</h3>
+        <ul class="space-y-4">
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">About Us</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">FAQs</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Switch Accountant</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Who We Support</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h3 class="font-headline-sm text-headline-sm text-deep-navy mb-8">Services</h3>
+        <ul class="space-y-4">
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Bookkeeping</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Year-End Accounts</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Bank Reconciliation</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Financial Statements</a></li>
+          <li><a class="text-muted-steel hover:text-accent-lavender transition-colors font-body-md cursor-pointer" href="#">Cash Flow Tracking</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div>
+        <h3 class="font-headline-sm text-headline-sm text-deep-navy mb-8">Stay Informed</h3>
+        <p class="text-muted-steel font-body-md mb-6">
+          Stay updated with the latest childcare financial insights.
+        </p>
+        <form id="newsletter-form" novalidate aria-label="Newsletter signup">
+          <div class="relative">
+            <label for="newsletter-email" class="sr-only">Your email address</label>
+            <input
+              id="newsletter-email"
+              type="email"
+              autocomplete="email"
+              required
+              placeholder="Email address"
+              class="w-full bg-white border border-surface-cream px-4 py-3 rounded focus:outline-none focus:border-deep-navy focus:ring-1 focus:ring-deep-navy transition-colors"
+            />
+            <button
+              type="submit"
+              class="absolute right-2 top-2 p-1.5 text-deep-navy hover:text-accent-lavender transition-all cursor-pointer"
+              aria-label="Subscribe"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+          <p id="newsletter-error" class="text-error text-label-md mt-2" style="display:none" role="alert">
+            Please enter a valid email address.
+          </p>
+        </form>
+        <div id="newsletter-success" class="text-deep-navy font-label-md py-3 items-center space-x-2" style="display:none" role="status">
+          <span class="material-symbols-outlined text-[18px] align-middle" aria-hidden="true">check_circle</span>
+          <span class="align-middle">Thank you for subscribing!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-container-max mx-auto px-margin-desktop pt-8 border-t border-surface-variant flex flex-col md:flex-row justify-between items-center text-muted-steel text-label-md">
+      <p>© Alliance Street 2024. All rights reserved.</p>
+      <div class="flex space-x-6 mt-4 md:mt-0">
+        <a class="hover:text-deep-navy transition-colors cursor-pointer" href="#">Privacy Policy</a>
+        <a class="hover:text-deep-navy transition-colors cursor-pointer" href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat FAB -->
+  <a
+    class="fixed bottom-8 right-8 w-16 h-16 bg-accent-lavender text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40 cursor-pointer"
+    href="#"
+    aria-label="Open live chat"
+  >
+    <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">forum</span>
+  </a>
+
+  <!-- ── JavaScript ──────────────────────────────────────────── -->
+  <script>
+    // Mobile menu
+    const menuBtn      = document.getElementById('menu-button');
+    const mobileMenu   = document.getElementById('mobile-menu');
+    const menuPanel    = document.getElementById('menu-panel');
+    const menuClose    = document.getElementById('menu-close');
+    const menuBackdrop = document.getElementById('menu-backdrop');
+
+    function openMenu() {
+      mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      menuPanel.classList.remove('translate-x-full');
+      menuBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      // Delay focus so transition has started
+      setTimeout(() => menuClose.focus(), 50);
+    }
+
+    function closeMenu() {
+      menuPanel.classList.add('translate-x-full');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      // Wait for slide-out then hide
+      setTimeout(() => {
+        mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+      }, 300);
+      menuBtn.focus();
+    }
+
+    menuBtn.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    menuBackdrop.addEventListener('click', closeMenu);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+      }
+    });
+
+    // Resources carousel scroll
+    const grid   = document.getElementById('resources-grid');
+    const prevEl = document.getElementById('carousel-prev');
+    const nextEl = document.getElementById('carousel-next');
+
+    prevEl.addEventListener('click', () => grid.scrollBy({ left: -340, behavior: 'smooth' }));
+    nextEl.addEventListener('click', () => grid.scrollBy({ left:  340, behavior: 'smooth' }));
+
+    // Newsletter form
+    const form    = document.getElementById('newsletter-form');
+    const success = document.getElementById('newsletter-success');
+    const error   = document.getElementById('newsletter-error');
+    const emailInput = form.querySelector('input[type="email"]');
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!emailRe.test(emailInput.value.trim())) {
+        error.style.display = 'block';
+        emailInput.focus();
+        return;
+      }
+      error.style.display = 'none';
+      form.style.display = 'none';
+      success.style.display = 'flex';
+    });
+
+    emailInput.addEventListener('input', () => {
+      error.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
